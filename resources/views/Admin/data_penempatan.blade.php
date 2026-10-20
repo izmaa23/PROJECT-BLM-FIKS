@@ -45,20 +45,11 @@
 
         .dashboard { display: flex; min-height: 100vh; }
 
-        /* SIDEBAR */
         .sidebar {
-            position: fixed;
-            top: 0; left: 0; bottom: 0;
-            width: 250px;
-            background: var(--primary-red);
-            color: var(--white);
-            padding: 25px 20px;
-            z-index: 1000;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            overflow-x: hidden;
+            position: fixed; top: 0; left: 0; bottom: 0; width: 250px;
+            background: var(--primary-red); color: var(--white);
+            padding: 25px 20px; z-index: 1000; transition: all 0.3s ease;
+            display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden;
         }
         .brand { margin-bottom: 35px; padding-left: 10px; }
         .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 5px; }
@@ -66,104 +57,62 @@
 
         .menu { list-style: none; flex-grow: 1; }
         .menu li { margin-bottom: 6px; }
-        .menu a {
-            display: flex; align-items: center; position: relative;
-            height: 42px; padding: 0 15px;
-            color: rgba(255, 255, 255, 0.8); text-decoration: none;
-            font-size: 13.5px; font-weight: 500; border-radius: 8px;
-            transition: all 0.2s ease; white-space: nowrap;
-        }
-        .menu a::before {
-            content: ""; width: 6px; height: 6px;
-            background: rgba(255, 255, 255, 0.5); border-radius: 50%;
-            margin-right: 12px; flex-shrink: 0; transition: all 0.2s ease;
-        }
+        .menu a { display: flex; align-items: center; position: relative; height: 42px; padding: 0 15px;
+            color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 13.5px; font-weight: 500;
+            border-radius: 8px; transition: all 0.2s ease; white-space: nowrap; }
+        .menu a::before { content: ""; width: 6px; height: 6px; background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%; margin-right: 12px; flex-shrink: 0; transition: all 0.2s ease; }
         .menu a:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
         .menu a.active { background: rgba(255, 255, 255, 0.15); color: var(--white); font-weight: 600; }
         .menu a.active::before { width: 6px; height: 18px; border-radius: 4px; background: var(--white); }
 
-        .admin-profile {
-            margin-top: auto; padding: 15px;
-            display: flex; align-items: center; gap: 12px;
-            background: rgba(255, 255, 255, 0.1); border-radius: 10px;
-            white-space: nowrap; cursor: pointer; transition: background 0.2s ease;
-        }
+        .admin-profile { margin-top: auto; padding: 15px; display: flex; align-items: center; gap: 12px;
+            background: rgba(255, 255, 255, 0.1); border-radius: 10px; white-space: nowrap;
+            cursor: pointer; transition: background 0.2s ease; text-decoration: none; color: inherit; }
         .admin-profile:hover { background: rgba(255, 255, 255, 0.15); }
-        .admin-avatar {
-            width: 38px; height: 38px; border-radius: 50%;
-            background: #e2e8f0; overflow: hidden; flex-shrink: 0;
-        }
+        .admin-avatar { width: 38px; height: 38px; border-radius: 50%; background: #e2e8f0; overflow: hidden; flex-shrink: 0; }
         .admin-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .admin-profile strong { display: block; font-size: 12px; margin-bottom: 3px; color: var(--white); }
         .admin-profile span { font-size: 10px; color: rgba(255, 255, 255, 0.7); }
 
-        /* MAIN */
-        .main {
-            margin-left: 250px;
-            flex: 1;
-            padding: 25px 30px;
-            transition: margin-left 0.3s ease;
-            width: calc(100% - 250px);
-        }
+        .main { margin-left: 250px; flex: 1; padding: 25px 30px; transition: margin-left 0.3s ease; width: calc(100% - 250px); }
 
         /* TOPBAR */
-        .topbar {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 25px; gap: 20px;
-        }
+        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; gap: 20px; }
         .search-wrapper { position: relative; flex: 1; max-width: 500px; }
-        .search-wrapper i {
-            position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-            color: var(--text-muted); font-size: 14px;
-        }
-        .search-wrapper input {
-            width: 100%; padding: 11px 15px 11px 40px;
-            border: 1px solid var(--border-color); border-radius: 8px;
-            font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
-        }
-        .search-wrapper input:focus { border-color: var(--primary-red); }
+        .search-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 14px; pointer-events: none; }
+        .search-wrapper input { width: 100%; padding: 11px 15px 11px 40px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s; background: white; }
+        .search-wrapper input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201,28,28,0.08); }
 
-        .topbar-right { display: flex; align-items: center; gap: 20px; }
-        .notification { position: relative; font-size: 18px; color: var(--text-muted); cursor: pointer; }
-        .notification .badge {
-            position: absolute; top: -5px; right: -8px;
-            background: var(--primary-red); color: white;
-            font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 10px;
-        }
-        .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-        .profile-info { text-align: right; }
-        .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
-        .profile-info span { font-size: 10px; color: var(--text-muted); }
-        .profile-avatar {
-            width: 38px; height: 38px; border-radius: 50%;
-            overflow: hidden; background: #e2e8f0;
-        }
-        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+        .topbar-right .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .topbar-right .profile-info { text-align: right; }
+        .topbar-right .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
+        .topbar-right .profile-info span { font-size: 10px; color: var(--text-muted); }
+        .topbar-right .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
+        .topbar-right .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         /* HEADER PAGE */
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         .page-title h1 { font-size: 22px; font-weight: 700; color: var(--text-dark); margin-bottom: 5px; }
         .page-title p { font-size: 13px; color: var(--text-muted); }
-        .btn-add {
-            background: var(--primary-red); color: white; border: none;
+        .btn-add { background: var(--primary-red); color: white; border: none;
             padding: 11px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
             cursor: pointer; display: flex; align-items: center; gap: 8px;
-            transition: background 0.2s ease;
-        }
-        .btn-add:hover { background: #a31515; }
+            transition: all 0.25s ease; font-family: 'Inter', sans-serif; }
+        .btn-add:hover { background: #a31515; transform: translateY(-2px); box-shadow: 0 8px 16px -6px rgba(201,28,28,0.5); }
 
         /* STATISTIK */
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 25px; }
-        .stat-card {
-            background: var(--white); border: 1px solid var(--border-color);
+        .stat-card { background: var(--white); border: 1px solid var(--border-color);
             border-radius: 10px; padding: 20px; display: flex; align-items: center;
-            gap: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-        }
-        .stat-icon {
-            width: 48px; height: 48px; border-radius: 10px;
+            gap: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .stat-icon { width: 48px; height: 48px; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
-            font-size: 20px; flex-shrink: 0;
-        }
+            font-size: 20px; flex-shrink: 0; }
         .icon-red { background: #fef2f2; color: var(--primary-red); }
         .icon-green { background: #f0fdf4; color: #16a34a; }
         .icon-yellow { background: #fffbeb; color: #d97706; }
@@ -173,123 +122,77 @@
         .stat-details span { font-size: 10px; color: var(--text-muted); }
 
         /* FILTER */
-        .filter-bar {
-            background: var(--white); border: 1px solid var(--border-color);
+        .filter-bar { background: var(--white); border: 1px solid var(--border-color);
             border-radius: 10px; padding: 15px 20px; display: flex;
-            align-items: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;
-        }
+            align-items: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
         .filter-search { position: relative; flex: 1; min-width: 250px; }
-        .filter-search i {
-            position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-            color: var(--text-muted); font-size: 14px;
-        }
-        .filter-search input {
-            width: 100%; padding: 10px 15px 10px 40px;
+        .filter-search i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 14px; pointer-events: none; }
+        .filter-search input { width: 100%; padding: 10px 15px 10px 40px;
             border: 1px solid var(--border-color); border-radius: 6px;
-            font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
-        }
+            font-size: 13px; font-family: 'Inter', sans-serif; outline: none; }
 
         /* TABLE */
-        .table-container {
-            background: var(--white); border: 1px solid var(--border-color);
-            border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-        }
+        .table-container { background: var(--white); border: 1px solid var(--border-color);
+            border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
         .table-wrapper { width: 100%; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 1000px; }
-        th {
-            background: #f8fafc; color: var(--text-muted); font-weight: 600;
-            text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--border-color); white-space: nowrap;
-        }
+        th { background: #f8fafc; color: var(--text-muted); font-weight: 600;
+            text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
         td { padding: 16px 20px; border-bottom: 1px solid var(--border-color); color: var(--text-dark); vertical-align: middle; }
         tr:last-child td { border-bottom: none; }
         tr:hover { background: #f8fafc; }
 
-        /* Student info */
         .student-info { display: flex; align-items: center; gap: 12px; }
-        .student-avatar {
-            width: 36px; height: 36px; border-radius: 50%;
-            overflow: hidden; background: #e2e8f0; flex-shrink: 0;
-        }
+        .student-avatar { width: 36px; height: 36px; border-radius: 50%;
+            overflow: hidden; background: #e2e8f0; flex-shrink: 0; }
         .student-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .student-name { font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
         .student-nim { font-size: 10.5px; color: var(--text-muted); font-weight: 400; }
 
-        /* Aksi */
         .action-buttons { display: flex; gap: 10px; }
-        .action-buttons button {
-            background: none; border: none; cursor: pointer;
-            font-size: 14px; padding: 5px; border-radius: 4px; transition: background 0.2s;
-        }
+        .action-buttons button { background: none; border: none; cursor: pointer;
+            font-size: 14px; padding: 5px; border-radius: 4px; transition: background 0.2s; }
         .btn-edit { color: #3b82f6; }
         .btn-edit:hover { background: #eff6ff; }
         .btn-delete { color: #ef4444; }
         .btn-delete:hover { background: #fef2f2; }
 
-        /* PAGINATION */
-        .pagination {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px; background: var(--white); border-top: 1px solid var(--border-color);
-        }
+        .pagination { display: flex; justify-content: space-between; align-items: center;
+            padding: 20px; background: var(--white); border-top: 1px solid var(--border-color); }
         .pagination-info { font-size: 12.5px; color: var(--text-muted); }
 
         /* MODAL */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0; top: 0;
-            width: 100%; height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            backdrop-filter: blur(2px);
-            align-items: center;
-            justify-content: center;
-        }
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(2px); align-items: center; justify-content: center; }
         .modal.active { display: flex; }
-        .modal-content {
-            background: white;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 600px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            animation: fadeInUp 0.3s ease-out;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        .modal-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;
-        }
+        .modal-content { background: white; border-radius: 12px; width: 100%; max-width: 600px;
+            padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.3s ease-out; max-height: 90vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
         .modal-header h2 { font-size: 18px; font-weight: 700; color: var(--text-dark); }
-        .close-modal { font-size: 24px; cursor: pointer; color: var(--text-muted); border: none; background: none; }
-        .close-modal:hover { color: var(--primary-red); }
+        .close-modal { font-size: 24px; cursor: pointer; color: var(--text-muted); border: none; background: none; transition: all 0.2s; }
+        .close-modal:hover { color: var(--primary-red); transform: rotate(90deg); }
 
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; color: var(--text-dark); }
-        .form-control {
-            width: 100%; padding: 10px 12px;
+        .form-control { width: 100%; padding: 10px 12px;
             border: 1px solid var(--border-color); border-radius: 6px;
             font-size: 13px; font-family: 'Inter', sans-serif;
-            outline: none; transition: border-color 0.2s;
-            background: white;
-        }
+            outline: none; transition: border-color 0.2s; background: white; }
         .form-control:focus { border-color: var(--primary-red); }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .modal-footer {
-            display: flex; justify-content: flex-end; gap: 10px;
-            margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;
-        }
-        .btn-cancel {
-            background: #f1f5f9; color: var(--text-dark); border: none;
-            padding: 10px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
-        }
-        .btn-save {
-            background: var(--primary-red); color: white; border: none;
-            padding: 10px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
-        }
-        .btn-save:hover { background: #a31515; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 10px;
+            margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px; }
+        .btn-cancel { background: #f1f5f9; color: var(--text-dark); border: none;
+            padding: 10px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+        .btn-cancel:hover { background: #e2e8f0; }
+        .btn-save { background: var(--primary-red); color: white; border: none;
+            padding: 10px 18px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+        .btn-save:hover { background: #a31515; transform: translateY(-2px); }
 
-        /* RESPONSIVE */
         @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 992px) {
             .sidebar { width: 75px; padding: 25px 10px; }
@@ -314,9 +217,9 @@
             .stats-grid { grid-template-columns: 1fr; }
             .page-header { flex-direction: column; align-items: flex-start; gap: 15px; }
             .btn-add { width: 100%; justify-content: center; }
-            .topbar { flex-direction: column; align-items: flex-start; }
+            .topbar { flex-direction: column; align-items: stretch; }
             .search-wrapper { max-width: 100%; width: 100%; }
-            .topbar-right { width: 100%; justify-content: space-between; }
+            .topbar-right { justify-content: space-between; }
             .form-row { grid-template-columns: 1fr; }
         }
     </style>
@@ -329,28 +232,12 @@
 
     <main class="main">
 
-        <!-- TOPBAR -->
-        <div class="topbar animate-fade-in">
-            <div class="search-wrapper">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Cari mahasiswa, mentor, atau divisi...">
-            </div>
-            <div class="topbar-right">
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                    <span class="badge">4</span>
-                </div>
-                <div class="profile">
-                    <div class="profile-info">
-                        <strong>{{ session('user_name', 'Guest') }}</strong>
-                        <span>{{ ucfirst(session('user_role', 'Belum Login')) }}</span>
-                    </div>
-                    <div class="profile-avatar">
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode(session('user_name', 'Guest')) }}&background=random" alt="User">
-                    </div>
-                </div>
-            </div>
-        </div>
+        {{-- TOPBAR --}}
+        @include('partials.topbar', [
+            'searchId' => 'topbar-search',
+            'searchPlaceholder' => 'Cari mahasiswa, mentor, atau divisi...',
+            'searchOnkeyup' => 'syncSearch(this.value)'
+        ])
 
         <!-- HEADER PAGE -->
         <div class="page-header animate-fade-in">
@@ -403,7 +290,7 @@
         <div class="filter-bar animate-fade-in delay-2">
             <div class="filter-search">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="search-input" placeholder="Cari nama mahasiswa atau mentor..." onkeyup="renderTable()">
+                <input type="text" id="search-input" placeholder="Cari nama mahasiswa, mentor, atau divisi..." onkeyup="syncSearch(this.value)" autocomplete="off">
             </div>
         </div>
 
@@ -423,9 +310,7 @@
                             <th>Aksi</th>
                         </tr>
                     </thead>
-                    <tbody id="table-body">
-                        <!-- Data dari database via JS -->
-                    </tbody>
+                    <tbody id="table-body"></tbody>
                 </table>
             </div>
 
@@ -439,9 +324,7 @@
     </main>
 </div>
 
-<!-- ==================================================
-     MODAL FORM TAMBAH / EDIT PENEMPATAN
-================================================== -->
+<!-- MODAL FORM -->
 <div class="modal" id="modalForm">
     <div class="modal-content">
         <div class="modal-header">
@@ -456,7 +339,6 @@
                 <label>Mahasiswa <span style="color: var(--primary-red);">*</span></label>
                 <select name="peserta_id" id="input-peserta" class="form-control" required>
                     <option value="">-- Pilih Mahasiswa --</option>
-                    <!-- Akan diisi oleh JS -->
                 </select>
                 <small style="color: var(--text-muted); font-size: 11px;">Hanya menampilkan mahasiswa yang belum ditempatkan.</small>
             </div>
@@ -538,21 +420,36 @@
 </div>
 @endif
 
-<!-- ==================================================
-     JAVASCRIPT
-================================================== -->
 <script>
-    // Data dari database
     const dataPenempatan = @json($penempatans ?? []);
     const dataPesertaBelumDitempatkan = @json($pesertas ?? []);
     const dataSemuaPeserta = @json($semuaPeserta ?? []);
 
-    // ==========================================
-    // RENDER TABEL
-    // ==========================================
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    // Sinkronisasi kedua search bar
+    function syncSearch(val) {
+        const topbar = document.getElementById('topbar-search');
+        const filter = document.getElementById('search-input');
+        if (topbar && topbar.value !== val) topbar.value = val;
+        if (filter && filter.value !== val) filter.value = val;
+        renderTable();
+    }
+
     function renderTable() {
         const tableBody = document.getElementById('table-body');
-        const searchVal = (document.getElementById('search-input')?.value || '').toLowerCase();
+
+        const topbarVal = (document.getElementById('topbar-search')?.value || '').trim();
+        const filterVal = (document.getElementById('search-input')?.value || '').trim();
+        const searchVal = (topbarVal || filterVal).toLowerCase();
+
         let html = '';
         let nomor = 1;
         let countFilter = 0;
@@ -570,13 +467,24 @@
             const namaMhs = p.peserta?.user?.name || '-';
             const nimMhs = p.peserta?.user?.username || '-';
             const namaMentor = p.mentor?.user?.name || '-';
-            
-            // Filter
-            if (searchVal && !namaMhs.toLowerCase().includes(searchVal) && 
-                !namaMentor.toLowerCase().includes(searchVal)) return;
-            
+            const namaDivisi = p.divisi?.nama_divisi || '-';
+            const namaSubbagian = p.subbagian?.nama_subbagian || '-';
+
+            // Filter search (nama mhs, mentor, divisi, subbagian)
+            if (searchVal) {
+                const matchMhs = namaMhs.toLowerCase().includes(searchVal);
+                const matchNim = nimMhs.toLowerCase().includes(searchVal);
+                const matchMentor = namaMentor.toLowerCase().includes(searchVal);
+                const matchDivisi = namaDivisi.toLowerCase().includes(searchVal);
+                const matchSubbagian = namaSubbagian.toLowerCase().includes(searchVal);
+
+                if (!matchMhs && !matchNim && !matchMentor && !matchDivisi && !matchSubbagian) {
+                    return;
+                }
+            }
+
             countFilter++;
-            
+
             const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(namaMhs)}&background=random&color=fff&size=100`;
 
             html += `
@@ -585,17 +493,17 @@
                     <td>
                         <div class="student-info">
                             <div class="student-avatar">
-                                <img src="${avatarUrl}" alt="${namaMhs}">
+                                <img src="${avatarUrl}" alt="${escapeHtml(namaMhs)}">
                             </div>
                             <div>
-                                <div class="student-name">${namaMhs}</div>
-                                <div class="student-nim">${nimMhs}</div>
+                                <div class="student-name">${escapeHtml(namaMhs)}</div>
+                                <div class="student-nim">${escapeHtml(nimMhs)}</div>
                             </div>
                         </div>
                     </td>
-                    <td>${p.divisi?.nama_divisi || '-'}</td>
-                    <td>${p.subbagian?.nama_subbagian || '-'}</td>
-                    <td>${namaMentor}</td>
+                    <td>${escapeHtml(namaDivisi)}</td>
+                    <td>${escapeHtml(namaSubbagian)}</td>
+                    <td>${escapeHtml(namaMentor)}</td>
                     <td>${p.tanggal_mulai || '-'}</td>
                     <td>${p.tanggal_selesai || '-'}</td>
                     <td>
@@ -613,27 +521,28 @@
         });
 
         if (html === '') {
-            html = `<tr><td colspan="8" style="text-align: center; padding: 40px; color: #64748b;">Data tidak ditemukan</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 40px; color: #64748b;">
+                <i class="fa-solid fa-magnifying-glass" style="font-size: 30px; display: block; margin-bottom: 10px; opacity: 0.3;"></i>
+                Tidak ada data yang cocok dengan pencarian <strong>"${escapeHtml(searchVal)}"</strong>
+            </td></tr>`;
+        } else {
+            tableBody.innerHTML = html;
         }
 
-        tableBody.innerHTML = html;
-        document.getElementById('pagination-info').innerText = 
-            `Menampilkan 1 - ${countFilter} dari ${dataPenempatan.length} data`;
+        document.getElementById('pagination-info').innerText =
+            `Menampilkan ${countFilter} dari ${dataPenempatan.length} data`;
     }
 
-    // ==========================================
-    // MODAL TAMBAH
-    // ==========================================
     function openModalTambah() {
         document.getElementById('modalTitle').innerText = 'Tambah Penempatan';
         document.getElementById('formPenempatan').reset();
         document.getElementById('formMethod').value = 'POST';
         document.getElementById('formPenempatan').action = '{{ url("/data-penempatan") }}';
-        
+
         // Isi dropdown peserta yang BELUM ditempatkan
         const select = document.getElementById('input-peserta');
         select.innerHTML = '<option value="">-- Pilih Mahasiswa --</option>';
-        
+
         if (dataPesertaBelumDitempatkan.length === 0) {
             select.innerHTML = '<option value="">-- Semua mahasiswa sudah ditempatkan --</option>';
         } else {
@@ -644,25 +553,21 @@
                 select.appendChild(opt);
             });
         }
-        
-        // Default tanggal
+
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('input-tglMulai').value = today;
-        
+
         document.getElementById('modalForm').classList.add('active');
     }
 
-    // ==========================================
-    // MODAL EDIT
-    // ==========================================
     function openModalEdit(index) {
         const p = dataPenempatan[index];
-        
+
         document.getElementById('modalTitle').innerText = 'Edit Penempatan';
         document.getElementById('formMethod').value = 'PUT';
         document.getElementById('formPenempatan').action = `{{ url('/data-penempatan') }}/${p.id}`;
-        
-        // Isi dropdown peserta dengan SEMUA peserta (karena yang sudah ditempatkan harus tetap muncul saat edit)
+
+        // Isi dropdown peserta dengan SEMUA peserta
         const select = document.getElementById('input-peserta');
         select.innerHTML = '<option value="">-- Pilih Mahasiswa --</option>';
         dataSemuaPeserta.forEach(ps => {
@@ -672,14 +577,13 @@
             if (ps.id === p.peserta_id) opt.selected = true;
             select.appendChild(opt);
         });
-        
-        // Isi field lainnya
+
         document.getElementById('input-divisi').value = p.divisi_id || '';
         document.getElementById('input-subbagian').value = p.subbagian_id || '';
         document.getElementById('input-mentor').value = p.mentor_id || '';
         document.getElementById('input-tglMulai').value = p.tanggal_mulai || '';
         document.getElementById('input-tglSelesai').value = p.tanggal_selesai || '';
-        
+
         document.getElementById('modalForm').classList.add('active');
     }
 
@@ -687,13 +591,10 @@
         document.getElementById('modalForm').classList.remove('active');
     }
 
-    // ==========================================
-    // HAPUS
-    // ==========================================
     function deletePenempatan(index) {
         const p = dataPenempatan[index];
         const nama = p.peserta?.user?.name || 'penempatan ini';
-        
+
         if (confirm(`Yakin ingin menghapus penempatan ${nama}?\n\nData akan dihapus permanen.`)) {
             const form = document.getElementById('formDelete');
             form.action = `{{ url('/data-penempatan') }}/${p.id}`;
@@ -701,11 +602,8 @@
         }
     }
 
-    // ==========================================
-    // INISIALISASI
-    // ==========================================
     document.addEventListener('DOMContentLoaded', renderTable);
-    
+
     window.onclick = function(event) {
         const modal = document.getElementById('modalForm');
         if (event.target == modal) {

@@ -31,15 +31,14 @@ class AuthController extends Controller
         if ($user && Hash::check($request->password, $user->password)) {
             // Simpan session
             session([
-                'user_id'   => $user->id,
-                'user_name' => $user->name,
-                'user_role' => $user->role,
-                'username'  => $user->username,
+                'user_id'    => $user->id,
+                'user_name'  => $user->name,
+                'user_role'  => $user->role,
+                'username'   => $user->username,
+                'user_photo' => $user->photo,   // <-- TAMBAH BARIS INI
             ]);
 
-            // ==========================================
-            // REDIRECT SESUAI ROLE
-            // ==========================================
+            // Redirect sesuai role
             if ($user->role === 'admin') {
                 return redirect('/dashboard');
             } elseif ($user->role === 'mentor') {
@@ -48,7 +47,6 @@ class AuthController extends Controller
                 return redirect('/peserta/dashboard');
             }
 
-            // Fallback (kalau role nggak dikenali)
             return redirect('/login')->with('error', 'Role tidak dikenali');
         }
 

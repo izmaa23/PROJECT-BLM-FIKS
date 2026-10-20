@@ -9,7 +9,13 @@ class Absensi extends Model
     protected $table = 'absensi';
     
     protected $fillable = [
-        'peserta_id', 'tanggal', 'status', 'keterangan', 'bukti'
+        'peserta_id',
+        'tanggal',
+        'jam_masuk',
+        'jam_pulang',
+        'status',
+        'keterangan',
+        'bukti',
     ];
 
     public function peserta()

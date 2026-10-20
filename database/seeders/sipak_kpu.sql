@@ -31,7 +31,7 @@ CREATE TABLE `absensi` (
   `id` bigint UNSIGNED NOT NULL,
   `peserta_id` bigint UNSIGNED NOT NULL,
   `tanggal` date NOT NULL,
-  `status` enum('hadir','izin','sakit','alpa') NOT NULL,
+  `status` enum('hadir','izin','sakit') NOT NULL,
   `keterangan` text,
   `bukti` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,

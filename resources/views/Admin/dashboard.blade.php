@@ -5,12 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIPAK KPU - Dashboard</title>
     
-    <!-- Google Fonts (Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -44,22 +41,23 @@
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes growBar {
             from { transform: scaleY(0); }
             to { transform: scaleY(1); }
         }
-
         @keyframes fillDonut {
             from { transform: rotate(-90deg); }
             to { transform: rotate(0deg); }
+        }
+        @keyframes rowFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .animate-fade-in {
             animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             opacity: 0;
         }
-
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
         .delay-3 { animation-delay: 0.3s; }
@@ -82,7 +80,6 @@
             overflow-y: auto;
             overflow-x: hidden;
         }
-
         .brand { margin-bottom: 35px; padding-left: 10px; }
         .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 5px; }
         .brand p { font-size: 10px; line-height: 1.4; opacity: 0.8; font-weight: 400; }
@@ -129,19 +126,23 @@
             width: calc(100% - 250px);
         }
 
+        /* ================================================== */
+        /* TOPBAR (dari partial) - layout konsisten          */
+        /* ================================================== */
         .topbar {
             display: flex; align-items: center; justify-content: space-between;
             margin-bottom: 20px; gap: 20px;
         }
-
-        .search-wrapper { position: relative; width: 350px; }
+        .search-wrapper { position: relative; flex: 1; max-width: 500px; }
         .search-wrapper i {
             position: absolute; left: 15px; top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted); font-size: 14px;
+            transition: color 0.2s;
+            pointer-events: none;
         }
-
-        .search {
+        .search-wrapper:focus-within i { color: var(--primary-red); }
+        .search-wrapper input {
             width: 100%;
             background: var(--white);
             border: 1px solid var(--border-color);
@@ -153,31 +154,19 @@
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .search:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201, 28, 28, 0.1); }
+        .search-wrapper input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201, 28, 28, 0.1); }
 
-        .admin-top { display: flex; align-items: center; gap: 18px; }
-        .notification {
-            width: 38px; height: 38px;
-            border-radius: 50%;
-            background: var(--white);
-            border: 1px solid var(--border-color);
-            display: flex; align-items: center; justify-content: center;
-            color: var(--primary-red); font-size: 16px;
-            cursor: pointer; transition: all 0.2s ease;
-        }
-        .notification:hover { background: #fef2f2; border-color: #fecaca; }
-
-        .admin-info { display: flex; align-items: center; gap: 12px; }
-        .admin-name { text-align: right; }
-        .admin-name strong { display: block; font-size: 13px; color: var(--text-dark); }
-        .admin-name span { font-size: 10px; color: var(--text-muted); }
-
-        .top-avatar {
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+        .topbar-right .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .topbar-right .profile-info { text-align: right; }
+        .topbar-right .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
+        .topbar-right .profile-info span { font-size: 10px; color: var(--text-muted); }
+        .topbar-right .profile-avatar {
             width: 38px; height: 38px;
             border-radius: 50%; overflow: hidden;
-            border: 2px solid var(--border-color);
+            background: #e2e8f0;
         }
-        .top-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .topbar-right .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         /* WELCOME */
         .welcome {
@@ -350,6 +339,17 @@
         tr:hover { background: #f8fafc; }
         td:nth-child(1), td:nth-child(2) { color: var(--text-dark); font-weight: 600; }
 
+        #table-body tr {
+            animation: rowFadeIn 0.35s ease-out forwards;
+            opacity: 0;
+        }
+        #table-body tr:nth-child(1) { animation-delay: 0.05s; }
+        #table-body tr:nth-child(2) { animation-delay: 0.10s; }
+        #table-body tr:nth-child(3) { animation-delay: 0.15s; }
+        #table-body tr:nth-child(4) { animation-delay: 0.20s; }
+        #table-body tr:nth-child(5) { animation-delay: 0.25s; }
+        #table-body tr:nth-child(n+6) { animation-delay: 0.30s; }
+
         .badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 10px; font-weight: 600; text-align: center; min-width: 80px; }
         .badge-active { background: var(--green-bg); color: var(--green-text); }
         .badge-pending { background: var(--yellow-bg); color: var(--yellow-text); }
@@ -362,6 +362,21 @@
             cursor: pointer; transition: all 0.2s ease;
         }
         .detail:hover { background: var(--primary-red); color: var(--white); border-color: var(--primary-red); }
+
+        /* SEARCH EMPTY STATE */
+        .search-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+        .search-empty i {
+            font-size: 40px;
+            opacity: 0.3;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .search-empty p { font-size: 13.5px; }
+        .search-empty strong { color: var(--primary-red); }
 
         /* RESPONSIVE */
         @media (max-width: 1200px) {
@@ -378,7 +393,6 @@
             .admin-profile { justify-content: center; padding: 10px; }
             .admin-profile > div:last-child { display: none; }
             .main { margin-left: 75px; width: calc(100% - 75px); }
-            
             .sidebar:hover { width: 250px; padding: 25px 20px; }
             .sidebar:hover .brand h1 { font-size: 22px; text-align: left; }
             .sidebar:hover .brand p { display: block; }
@@ -391,14 +405,13 @@
         @media (max-width: 768px) {
             .main { padding: 15px; }
             .topbar { flex-direction: column; align-items: stretch; }
-            .search-wrapper { width: 100%; }
-            .admin-top { justify-content: space-between; }
+            .search-wrapper { max-width: 100%; width: 100%; }
+            .topbar-right { justify-content: space-between; }
             .welcome { flex-direction: column; align-items: flex-start; padding: 20px; }
             .date { width: 100%; justify-content: center; }
             .stats { grid-template-columns: 1fr; }
             .table-header { flex-direction: column; }
             .see-all { width: 100%; text-align: center; }
-            .admin-name { display: none; }
         }
     </style>
 </head>
@@ -406,34 +419,16 @@
 
 <div class="dashboard">
 
-    <!-- SIDEBAR (Partial) -->
     @include('partials.sidebar')
 
-    <!-- MAIN CONTENT -->
     <main class="main">
 
-        <!-- TOPBAR -->
-        <div class="topbar animate-fade-in">
-            <div class="search-wrapper">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" class="search" placeholder="Cari mahasiswa, divisi, atau mentor...">
-            </div>
-
-            <div class="admin-top">
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                </div>
-                <div class="admin-info">
-                    <div class="admin-name">
-                        <strong>{{ session('user_name', 'Guest') }}</strong>
-                        <span>{{ ucfirst(session('user_role', 'Belum Login')) }}</span>
-                    </div>
-                    <div class="top-avatar">
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode(session('user_name', 'Guest')) }}&background=random" alt="User">
-                    </div>
-                </div>
-            </div>
-        </div>
+        {{-- TOPBAR --}}
+        @include('partials.topbar', [
+            'searchId' => 'search-input',
+            'searchPlaceholder' => 'Cari nama, universitas, divisi, atau mentor...',
+            'searchOnkeyup' => 'renderTable()'
+        ])
 
         <!-- WELCOME BANNER -->
         <div class="welcome animate-fade-in delay-1">
@@ -473,12 +468,11 @@
 
         <!-- CHARTS & STATUS -->
         <div class="content-row animate-fade-in delay-3">
-            
-            <!-- BAR CHART -->
+
             <div class="card">
                 <div class="card-title">Jumlah Mahasiswa PKL per Divisi</div>
                 <div class="card-subtitle">Distribusi mahasiswa PKL berdasarkan divisi penempatan</div>
-                
+
                 <div class="chart">
                     @php
                         $maxCount = $divisis->max('penempatans_count') ?: 1;
@@ -497,11 +491,10 @@
                 </div>
             </div>
 
-            <!-- DONUT CHART / STATUS -->
             <div class="card">
                 <div class="card-title">Status Kehadiran Mahasiswa</div>
                 <div class="card-subtitle">Proporsi kehadiran mahasiswa PKL berdasarkan status absensi</div>
-                
+
                 @php
                     $persenAktif = $totalMahasiswa > 0 ? ($totalAktif / $totalMahasiswa) * 360 : 0;
                 @endphp
@@ -532,7 +525,7 @@
             <div class="table-header">
                 <div>
                     <div class="card-title">Data Mahasiswa PKL Terbaru</div>
-                    <div class="card-subtitle">Daftar mahasiswa PKL aktif yang terdaftar di SIPAK KPU</div>
+                    <div class="card-subtitle" id="table-subtitle">Daftar mahasiswa PKL aktif yang terdaftar di SIPAK KPU</div>
                 </div>
                 <a href="{{ url('/data-mahasiswa') }}" class="see-all">Lihat Semua Mahasiswa</a>
             </div>
@@ -550,9 +543,7 @@
                             <th>Aksi</th>
                         </tr>
                     </thead>
-                    <tbody id="table-body">
-                        <!-- Data akan di-render otomatis oleh JavaScript di bawah -->
-                    </tbody>
+                    <tbody id="table-body"></tbody>
                 </table>
             </div>
         </div>
@@ -560,9 +551,6 @@
     </main>
 </div>
 
-<!-- ==================================================
-     JAVASCRIPT UNTUK DATA MAHASISWA (DARI DATABASE)
-================================================== -->
 <script>
     const dataMahasiswa = @json($mahasiswaTerbaru ?? []);
 
@@ -573,36 +561,88 @@
         return 'badge-active';
     }
 
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
     function renderTable() {
         const tableBody = document.getElementById('table-body');
+        const subtitle = document.getElementById('table-subtitle');
+        const searchVal = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+
         let html = '';
+        let countShown = 0;
 
         if (!dataMahasiswa || dataMahasiswa.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 40px; color: #64748b;">Belum ada data mahasiswa</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="7">
+                <div class="search-empty">
+                    <i class="fa-solid fa-database"></i>
+                    <p>Belum ada data mahasiswa</p>
+                </div>
+            </td></tr>`;
+            subtitle.innerText = 'Daftar mahasiswa PKL aktif yang terdaftar di SIPAK KPU';
             return;
         }
 
-        dataMahasiswa.forEach((mhs, index) => {
+        dataMahasiswa.forEach((mhs) => {
             const nama = mhs.user?.name || '-';
             const universitas = mhs.asal_instansi || '-';
-            const divisi = mhs.penempatan?.divisi?.nama_divisi || mhs.penempatan?.subbagian?.nama_subbagian || '-';
+            const divisi = mhs.penempatan?.divisi?.nama_divisi
+                        || mhs.penempatan?.subbagian?.nama_subbagian || '-';
             const mentor = mhs.penempatan?.mentor?.user?.name || '-';
-            const status = 'Aktif';
+
+            if (searchVal) {
+                const matchNama = nama.toLowerCase().includes(searchVal);
+                const matchUniv = universitas.toLowerCase().includes(searchVal);
+                const matchDivisi = divisi.toLowerCase().includes(searchVal);
+                const matchMentor = mentor.toLowerCase().includes(searchVal);
+
+                if (!matchNama && !matchUniv && !matchDivisi && !matchMentor) {
+                    return;
+                }
+            }
+
+            countShown++;
+
+            const isSelesai = (mhs.penyelesaian_pkl != null) || (mhs.penyelesaianPkl != null);
+            const status = isSelesai ? 'Selesai' : 'Aktif';
 
             html += `
                 <tr>
-                    <td>${index + 1}</td>
-                    <td>${nama}</td>
-                    <td>${universitas}</td>
-                    <td>${divisi}</td>
-                    <td>${mentor}</td>
+                    <td>${countShown}</td>
+                    <td>${escapeHtml(nama)}</td>
+                    <td>${escapeHtml(universitas)}</td>
+                    <td>${escapeHtml(divisi)}</td>
+                    <td>${escapeHtml(mentor)}</td>
                     <td><span class="badge ${getBadgeClass(status)}">${status}</span></td>
                     <td><button class="detail">Detail</button></td>
                 </tr>
             `;
         });
 
+        if (html === '') {
+            tableBody.innerHTML = `<tr><td colspan="7">
+                <div class="search-empty">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <p>Tidak ada mahasiswa yang cocok dengan pencarian <strong>"${escapeHtml(searchVal)}"</strong></p>
+                </div>
+            </td></tr>`;
+            subtitle.innerHTML = `Menampilkan <strong>0</strong> dari ${dataMahasiswa.length} mahasiswa`;
+            return;
+        }
+
         tableBody.innerHTML = html;
+
+        if (searchVal) {
+            subtitle.innerHTML = `Menampilkan <strong>${countShown}</strong> dari ${dataMahasiswa.length} mahasiswa (pencarian: "${escapeHtml(searchVal)}")`;
+        } else {
+            subtitle.innerText = 'Daftar mahasiswa PKL aktif yang terdaftar di SIPAK KPU';
+        }
     }
 
     document.addEventListener('DOMContentLoaded', renderTable);

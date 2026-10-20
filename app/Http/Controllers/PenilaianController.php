@@ -6,6 +6,7 @@ use App\Models\Penilaian;
 use App\Models\Peserta;
 use App\Models\Mentor;
 use App\Models\Penempatan;
+use App\Helpers\NotificationHelper;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -36,7 +37,7 @@ class PenilaianController extends Controller
     public function storeMentor(Request $request)
     {
         $userId = session('user_id');
-        $mentor = Mentor::where('user_id', $userId)->first();
+        $mentor = Mentor::with('user')->where('user_id', $userId)->first();
 
         if (!$mentor) {
             return back()->with('error', 'Data mentor tidak ditemukan');
@@ -62,6 +63,8 @@ class PenilaianController extends Controller
             ->where('mentor_id', $mentor->id)
             ->first();
 
+        $isUpdate = false;
+
         if ($existing) {
             $existing->update([
                 'kedisiplinan'      => $request->kedisiplinan,
@@ -73,6 +76,7 @@ class PenilaianController extends Controller
                 'tanggal_penilaian' => Carbon::today()->toDateString(),
             ]);
             $msg = 'Penilaian berhasil diupdate!';
+            $isUpdate = true;
         } else {
             Penilaian::create([
                 'peserta_id'        => $request->peserta_id,
@@ -86,6 +90,43 @@ class PenilaianController extends Controller
                 'tanggal_penilaian' => Carbon::today()->toDateString(),
             ]);
             $msg = 'Penilaian berhasil disimpan!';
+        }
+
+        // ==========================================
+        // KIRIM NOTIFIKASI KE PESERTA
+        // ==========================================
+        $peserta = Peserta::find($request->peserta_id);
+
+        if ($peserta) {
+            $nilaiFormatted = number_format($nilaiAkhir, 1);
+
+            // Saran kata motivasi berdasarkan nilai
+            if ($nilaiAkhir >= 90) {
+                $predikat = 'Luar biasa!';
+            } elseif ($nilaiAkhir >= 80) {
+                $predikat = 'Sangat baik!';
+            } elseif ($nilaiAkhir >= 70) {
+                $predikat = 'Baik.';
+            } else {
+                $predikat = 'Terus tingkatkan!';
+            }
+
+            $title = $isUpdate ? 'Nilai Diperbarui' : 'Nilai Baru dari Mentor';
+            $message = ($mentor->user->name ?? 'Mentor') . ' memberikan nilai akhir PKL Anda: '
+                . $nilaiFormatted . '. ' . $predikat;
+
+            if ($request->catatan) {
+                $message .= ' Catatan: ' . $request->catatan;
+            }
+
+            NotificationHelper::send(
+                $peserta->user_id,
+                $title,
+                $message,
+                'success',
+                '/peserta/penilaian',
+                'fa-star'
+            );
         }
 
         return redirect('/mentor/penilaian')->with('success', $msg);

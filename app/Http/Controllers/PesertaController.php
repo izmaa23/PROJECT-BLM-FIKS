@@ -13,13 +13,17 @@ class PesertaController extends Controller
 {
     public function index()
     {
+        // Tambahkan 'penyelesaianPkl' di dalam array with()
         $peserta = Peserta::with([
             'user',
+            'penyelesaianPkl', // <-- INI DITAMBAHKAN
             'penempatan.divisi',
             'penempatan.subbagian',
             'penempatan.mentor.user'
         ])->get();
 
+        // Perhatikan: gunakan variabel $peserta (bukan $pesertas)
+        // dan view 'admin.data_mhs' sesuai kode asli Anda
         return view('admin.data_mhs', compact('peserta'));
     }
 

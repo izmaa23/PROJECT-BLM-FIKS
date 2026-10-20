@@ -6,6 +6,7 @@ use App\Models\Tugas;
 use App\Models\Peserta;
 use App\Models\Mentor;
 use App\Models\Penempatan;
+use App\Helpers\NotificationHelper;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -28,7 +29,6 @@ class TugasController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        // Untuk dropdown peserta di modal
         $pesertaBimbingan = Penempatan::with('peserta.user')
             ->where('mentor_id', $mentor->id)
             ->get();
@@ -42,7 +42,7 @@ class TugasController extends Controller
     public function storeMentor(Request $request)
     {
         $userId = session('user_id');
-        $mentor = Mentor::where('user_id', $userId)->first();
+        $mentor = Mentor::with('user')->where('user_id', $userId)->first();
 
         if (!$mentor) {
             return back()->with('error', 'Data mentor tidak ditemukan');
@@ -68,6 +68,23 @@ class TugasController extends Controller
             'deadline'   => $request->deadline,
             'status'     => 'belum',
         ]);
+
+        // ==========================================
+        // KIRIM NOTIFIKASI KE PESERTA
+        // ==========================================
+        $peserta = Peserta::find($request->peserta_id);
+
+        if ($peserta) {
+            NotificationHelper::send(
+                $peserta->user_id,
+                'Tugas Baru: ' . $request->judul,
+                'Anda mendapat tugas baru dari mentor ' . ($mentor->user->name ?? 'Anda') .
+                    '. Deadline: ' . Carbon::parse($request->deadline)->isoFormat('D MMMM Y') . '.',
+                'info',
+                '/peserta/tugas',
+                'fa-list-check'
+            );
+        }
 
         return redirect('/mentor/tugas')->with('success', 'Tugas berhasil diberikan!');
     }
@@ -97,6 +114,22 @@ class TugasController extends Controller
             'status'         => $request->status,
             'catatan_mentor' => $request->catatan_mentor,
         ]);
+
+        // ==========================================
+        // KIRIM NOTIFIKASI KE PESERTA (kalau status berubah signifikan)
+        // ==========================================
+        $peserta = Peserta::find($tugas->peserta_id);
+
+        if ($peserta && $request->catatan_mentor) {
+            NotificationHelper::send(
+                $peserta->user_id,
+                'Catatan Baru untuk Tugas: ' . $tugas->judul,
+                'Mentor memberi catatan: ' . $request->catatan_mentor,
+                'info',
+                '/peserta/tugas',
+                'fa-comment-dots'
+            );
+        }
 
         return back()->with('success', 'Tugas berhasil diupdate!');
     }
@@ -144,7 +177,7 @@ class TugasController extends Controller
     public function updatePeserta(Request $request, $id)
     {
         $userId = session('user_id');
-        $peserta = Peserta::where('user_id', $userId)->first();
+        $peserta = Peserta::with('user')->where('user_id', $userId)->first();
 
         if (!$peserta) {
             return back()->with('error', 'Data peserta tidak ditemukan');
@@ -159,6 +192,8 @@ class TugasController extends Controller
             'hasil_kerja' => 'nullable|string|max:2000',
         ]);
 
+        $statusLama = $tugas->status;
+
         $updateData = [
             'status'      => $request->status,
             'hasil_kerja' => $request->hasil_kerja,
@@ -169,6 +204,24 @@ class TugasController extends Controller
         }
 
         $tugas->update($updateData);
+
+        // ==========================================
+        // KIRIM NOTIFIKASI KE MENTOR (kalau baru selesai)
+        // ==========================================
+        if ($request->status === 'selesai' && $statusLama !== 'selesai') {
+            $mentor = Mentor::with('user')->find($tugas->mentor_id);
+
+            if ($mentor) {
+                NotificationHelper::send(
+                    $mentor->user_id,
+                    'Tugas Selesai: ' . $tugas->judul,
+                    ($peserta->user->name ?? 'Peserta') . ' telah menyelesaikan tugas ini. Silakan cek hasil kerjanya.',
+                    'success',
+                    '/mentor/tugas',
+                    'fa-circle-check'
+                );
+            }
+        }
 
         return back()->with('success', 'Tugas berhasil diupdate!');
     }

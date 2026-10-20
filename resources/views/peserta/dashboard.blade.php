@@ -89,6 +89,7 @@
             display: flex; align-items: center; gap: 12px;
             background: rgba(255, 255, 255, 0.1); border-radius: 10px;
             white-space: nowrap; cursor: pointer; transition: background 0.2s ease;
+            text-decoration: none; color: inherit;
         }
         .admin-profile:hover { background: rgba(255, 255, 255, 0.15); }
         .admin-avatar {
@@ -107,38 +108,22 @@
             width: calc(100% - 250px);
         }
 
-        .topbar {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 25px; gap: 20px;
-        }
+        /* TOPBAR */
+        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; gap: 20px; }
         .search-wrapper { position: relative; flex: 1; max-width: 500px; }
-        .search-wrapper i {
-            position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-            color: var(--text-muted); font-size: 14px;
-        }
-        .search-wrapper input {
-            width: 100%; padding: 11px 15px 11px 40px;
-            border: 1px solid var(--border-color); border-radius: 8px;
-            font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
-        }
-        .search-wrapper input:focus { border-color: var(--primary-red); }
-
-        .topbar-right { display: flex; align-items: center; gap: 20px; }
-        .notification { position: relative; font-size: 18px; color: var(--text-muted); cursor: pointer; }
-        .notification .badge {
-            position: absolute; top: -5px; right: -8px;
-            background: var(--primary-red); color: white;
-            font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 10px;
-        }
-        .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-        .profile-info { text-align: right; }
-        .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
-        .profile-info span { font-size: 10px; color: var(--text-muted); }
-        .profile-avatar {
-            width: 38px; height: 38px; border-radius: 50%;
-            overflow: hidden; background: #e2e8f0;
-        }
-        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .search-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 14px; pointer-events: none; }
+        .search-wrapper input { width: 100%; padding: 11px 15px 11px 40px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s; background: white; }
+        .search-wrapper input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201,28,28,0.08); }
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+        .topbar-right .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .topbar-right .profile-info { text-align: right; }
+        .topbar-right .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
+        .topbar-right .profile-info span { font-size: 10px; color: var(--text-muted); }
+        .topbar-right .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
+        .topbar-right .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         .welcome {
             background: linear-gradient(135deg, var(--primary-red) 0%, #a31515 100%);
@@ -235,7 +220,6 @@
             .admin-profile { justify-content: center; padding: 10px; }
             .admin-profile > div:last-child { display: none; }
             .main { margin-left: 75px; width: calc(100% - 75px); }
-            
             .sidebar:hover { width: 250px; padding: 25px 20px; }
             .sidebar:hover .brand h1 { font-size: 22px; text-align: left; }
             .sidebar:hover .brand p { display: block; }
@@ -264,27 +248,12 @@
 
     <main class="main">
 
-        <!-- TOPBAR -->
-        <div class="topbar animate-fade-in">
-            <div class="search-wrapper">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Cari jurnal, absensi, atau tugas...">
-            </div>
-            <div class="topbar-right">
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                </div>
-                <div class="profile">
-                    <div class="profile-info">
-                        <strong>{{ session('user_name', 'Guest') }}</strong>
-                        <span>{{ ucfirst(session('user_role', 'Belum Login')) }}</span>
-                    </div>
-                    <div class="profile-avatar">
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode(session('user_name', 'Guest')) }}&background=random" alt="User">
-                    </div>
-                </div>
-            </div>
-        </div>
+        {{-- TOPBAR --}}
+        @include('partials.topbar', [
+            'searchId' => 'topbar-search',
+            'searchPlaceholder' => 'Cari jurnal, absensi, atau tugas...',
+            'searchOnkeyup' => ''
+        ])
 
         <!-- WELCOME -->
         <div class="welcome animate-fade-in delay-1">
@@ -302,22 +271,22 @@
         <div class="stats-grid animate-fade-in delay-2">
             <div class="stat-card">
                 <p>Jurnal Diisi</p>
-                <h3>0</h3>
+                <h3>{{ $totalJurnal ?? 0 }}</h3>
                 <div class="stat-icon icon-red"><i class="fa-solid fa-book"></i></div>
             </div>
             <div class="stat-card">
                 <p>Jurnal Tervalidasi</p>
-                <h3>0</h3>
+                <h3>{{ $jurnalTervalidasi ?? 0 }}</h3>
                 <div class="stat-icon icon-green"><i class="fa-solid fa-circle-check"></i></div>
             </div>
             <div class="stat-card">
                 <p>Kehadiran</p>
-                <h3>0</h3>
+                <h3>{{ $totalHadir ?? 0 }}</h3>
                 <div class="stat-icon icon-yellow"><i class="fa-solid fa-clipboard-check"></i></div>
             </div>
             <div class="stat-card">
                 <p>Tugas Selesai</p>
-                <h3>0</h3>
+                <h3>{{ $tugasSelesai ?? 0 }}</h3>
                 <div class="stat-icon icon-purple"><i class="fa-solid fa-clipboard-list"></i></div>
             </div>
         </div>
@@ -359,13 +328,11 @@
             </div>
         </div>
 
-        <!-- ========================================== -->
-        <!-- STATUS PKL (BARU) -->
-        <!-- ========================================== -->
+        <!-- STATUS PKL -->
         <div class="card animate-fade-in delay-3">
             <div class="card-title"><i class="fa-solid fa-flag-checkered"></i> Status PKL</div>
             <div class="card-subtitle">Status kelulusan & surat keterangan PKL Anda</div>
-            
+
             @if($peserta->penyelesaianPkl)
                 <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 25px; border-radius: 12px; text-align: center;">
                     <i class="fa-solid fa-circle-check" style="font-size: 40px; margin-bottom: 10px;"></i>

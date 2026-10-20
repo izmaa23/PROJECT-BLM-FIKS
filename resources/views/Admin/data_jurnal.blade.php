@@ -30,19 +30,32 @@
         .menu a.active { background: rgba(255,255,255,0.15); color: white; font-weight: 600; }
         .menu a.active::before { width: 6px; height: 18px; border-radius: 4px; background: white; }
         .admin-profile { margin-top: auto; padding: 15px; display: flex; align-items: center; gap: 12px;
-            background: rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; }
+            background: rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; text-decoration: none; color: inherit; }
         .admin-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; flex-shrink: 0; }
         .admin-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .admin-profile strong { display: block; font-size: 12px; color: white; margin-bottom: 3px; }
         .admin-profile span { font-size: 10px; color: rgba(255,255,255,0.7); }
+
         .main { margin-left: 250px; flex: 1; padding: 25px 30px; width: calc(100% - 250px); }
-        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-        .profile { display: flex; align-items: center; gap: 12px; }
-        .profile-info { text-align: right; }
-        .profile-info strong { display: block; font-size: 13px; }
-        .profile-info span { font-size: 10px; color: var(--text-muted); }
-        .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
-        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* TOPBAR */
+        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; gap: 20px; }
+        .search-wrapper { position: relative; flex: 1; max-width: 500px; }
+        .search-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 14px; pointer-events: none; }
+        .search-wrapper input { width: 100%; padding: 11px 15px 11px 40px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s; background: white; }
+        .search-wrapper input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201,28,28,0.08); }
+
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+        .topbar-right .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .topbar-right .profile-info { text-align: right; }
+        .topbar-right .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
+        .topbar-right .profile-info span { font-size: 10px; color: var(--text-muted); }
+        .topbar-right .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
+        .topbar-right .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
         .page-title h1 { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
         .page-title p { font-size: 13px; color: var(--text-muted); }
@@ -120,6 +133,9 @@
             .btn-reset { width: 100%; justify-content: center; }
             .page-header { flex-direction: column; align-items: flex-start; }
             .btn-export { width: 100%; justify-content: center; }
+            .topbar { flex-direction: column; align-items: stretch; }
+            .search-wrapper { max-width: 100%; width: 100%; }
+            .topbar-right { justify-content: space-between; }
         }
     </style>
 </head>
@@ -127,18 +143,13 @@
 <div class="dashboard">
     @include('partials.sidebar')
     <main class="main">
-        <div class="topbar animate-fade-in">
-            <div></div>
-            <div class="profile">
-                <div class="profile-info">
-                    <strong>{{ session('user_name') }}</strong>
-                    <span>{{ ucfirst(session('user_role')) }}</span>
-                </div>
-                <div class="profile-avatar">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode(session('user_name')) }}&background=random" alt="User">
-                </div>
-            </div>
-        </div>
+
+        {{-- TOPBAR --}}
+        @include('partials.topbar', [
+            'searchId' => 'topbar-search',
+            'searchPlaceholder' => 'Cari nama peserta atau kegiatan...',
+            'searchOnkeyup' => 'renderTable()'
+        ])
 
         <div class="page-header animate-fade-in">
             <div class="page-title">
@@ -255,6 +266,14 @@
         if (status === 'ditolak') return 'status-ditolak';
         return '';
     }
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
 
     function populateFilters() {
         const mahasiswaSet = new Set();
@@ -284,15 +303,31 @@
         const fBulan = document.getElementById('filter-bulan').value;
         const fStatus = document.getElementById('filter-status').value;
 
+        // Search dari topbar
+        const searchVal = (document.getElementById('topbar-search')?.value || '').toLowerCase().trim();
+
         const filtered = dataKegiatan.filter(k => {
             if (fMhs && k.peserta?.user?.name !== fMhs) return false;
             if (fBulan && !k.tanggal.startsWith(fBulan)) return false;
             if (fStatus && k.status_verifikasi !== fStatus) return false;
+
+            if (searchVal) {
+                const nama = (k.peserta?.user?.name || '').toLowerCase();
+                const nim = (k.peserta?.user?.username || '').toLowerCase();
+                const keg = (k.kegiatan || '').toLowerCase();
+                const hasil = (k.hasil || '').toLowerCase();
+                const catatan = (k.catatan_mentor || '').toLowerCase();
+                if (!nama.includes(searchVal) && !nim.includes(searchVal) &&
+                    !keg.includes(searchVal) && !hasil.includes(searchVal) &&
+                    !catatan.includes(searchVal)) {
+                    return false;
+                }
+            }
             return true;
         });
 
         const infoBox = document.getElementById('filter-info');
-        const adaFilter = fMhs || fBulan || fStatus;
+        const adaFilter = fMhs || fBulan || fStatus || searchVal;
         if (adaFilter) {
             infoBox.style.display = 'flex';
             document.getElementById('count-shown').textContent = filtered.length;
@@ -320,18 +355,18 @@
                     <td>${nomor++}</td>
                     <td>
                         <div class="student-info">
-                            <div class="student-avatar"><img src="${avatarUrl}" alt="${nama}"></div>
+                            <div class="student-avatar"><img src="${avatarUrl}" alt="${escapeHtml(nama)}"></div>
                             <div>
-                                <div class="student-name">${nama}</div>
-                                <div class="student-nim">${nim}</div>
+                                <div class="student-name">${escapeHtml(nama)}</div>
+                                <div class="student-nim">${escapeHtml(nim)}</div>
                             </div>
                         </div>
                     </td>
                     <td>${formatTanggal(k.tanggal)}</td>
-                    <td style="max-width: 250px;">${k.kegiatan}</td>
-                    <td style="max-width: 180px;">${k.hasil || '-'}</td>
+                    <td style="max-width: 250px;">${escapeHtml(k.kegiatan)}</td>
+                    <td style="max-width: 180px;">${escapeHtml(k.hasil) || '-'}</td>
                     <td><span class="badge-status ${getBadgeClass(k.status_verifikasi)}">${k.status_verifikasi.charAt(0).toUpperCase() + k.status_verifikasi.slice(1)}</span></td>
-                    <td>${k.catatan_mentor || '-'}</td>
+                    <td>${escapeHtml(k.catatan_mentor) || '-'}</td>
                 </tr>
             `;
         });
@@ -342,6 +377,8 @@
         document.getElementById('filter-mahasiswa').value = '';
         document.getElementById('filter-bulan').value = '';
         document.getElementById('filter-status').value = '';
+        const topbarSearch = document.getElementById('topbar-search');
+        if (topbarSearch) topbarSearch.value = '';
         renderTable();
     }
 
@@ -349,11 +386,25 @@
         const fMhs = document.getElementById('filter-mahasiswa').value;
         const fBulan = document.getElementById('filter-bulan').value;
         const fStatus = document.getElementById('filter-status').value;
+        const searchVal = (document.getElementById('topbar-search')?.value || '').toLowerCase().trim();
 
         const filtered = dataKegiatan.filter(k => {
             if (fMhs && k.peserta?.user?.name !== fMhs) return false;
             if (fBulan && !k.tanggal.startsWith(fBulan)) return false;
             if (fStatus && k.status_verifikasi !== fStatus) return false;
+
+            if (searchVal) {
+                const nama = (k.peserta?.user?.name || '').toLowerCase();
+                const nim = (k.peserta?.user?.username || '').toLowerCase();
+                const keg = (k.kegiatan || '').toLowerCase();
+                const hasil = (k.hasil || '').toLowerCase();
+                const catatan = (k.catatan_mentor || '').toLowerCase();
+                if (!nama.includes(searchVal) && !nim.includes(searchVal) &&
+                    !keg.includes(searchVal) && !hasil.includes(searchVal) &&
+                    !catatan.includes(searchVal)) {
+                    return false;
+                }
+            }
             return true;
         });
 

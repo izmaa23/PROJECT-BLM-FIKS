@@ -14,6 +14,8 @@ use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\TugasController;
 use App\Http\Controllers\PenyelesaianPklController;
 use App\Http\Controllers\PenilaianController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NotificationController;
 
 // AUTH
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -104,3 +106,17 @@ Route::middleware(['role:peserta'])->group(function () {
         // Penilaian saya
     Route::get('/peserta/penilaian', [PenilaianController::class, 'indexPeserta']);
 });
+
+
+// PROFIL (semua role)
+Route::get('/profile', [ProfileController::class, 'index']);
+Route::put('/profile', [ProfileController::class, 'update']);
+Route::put('/profile/password', [ProfileController::class, 'updatePassword']);
+Route::post('/profile/photo', [ProfileController::class, 'updatePhoto']);
+
+
+// NOTIFIKASI (semua role)
+Route::get('/notifications', [NotificationController::class, 'index']);
+Route::get('/notifications/dropdown', [NotificationController::class, 'dropdown']);
+Route::get('/notifications/{id}/read', [NotificationController::class, 'markRead']);
+Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead']);

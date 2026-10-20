@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     protected $table = 'users';
-    protected $fillable = ['username', 'name', 'password', 'role'];
+    
+    protected $fillable = ['username', 'name', 'password', 'role', 'photo'];
 
     public function mentor()
     {

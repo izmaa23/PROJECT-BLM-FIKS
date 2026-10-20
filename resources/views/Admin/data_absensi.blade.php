@@ -10,7 +10,7 @@
     <style>
         :root { --primary-red: #c91c1c; --bg-light: #f8fafc; --text-dark: #1e293b; --text-muted: #64748b; --border-color: #e2e8f0;
             --green-bg: #d1fae5; --green-text: #059669; --blue-bg: #dbeafe; --blue-text: #2563eb;
-            --yellow-bg: #fef3c7; --yellow-text: #d97706; --red-bg: #fee2e2; --red-text: #dc2626; }
+            --yellow-bg: #fef3c7; --yellow-text: #d97706; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
 
@@ -21,7 +21,6 @@
 
         .dashboard { display: flex; min-height: 100vh; }
 
-        /* SIDEBAR */
         .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; background: var(--primary-red); color: white;
             padding: 25px 20px; z-index: 1000; display: flex; flex-direction: column; overflow-y: auto; transition: all 0.3s; }
         .brand { margin-bottom: 35px; padding-left: 10px; }
@@ -36,22 +35,31 @@
         .menu a.active { background: rgba(255,255,255,0.15); color: white; font-weight: 600; }
         .menu a.active::before { width: 6px; height: 18px; border-radius: 4px; background: white; }
         .admin-profile { margin-top: auto; padding: 15px; display: flex; align-items: center; gap: 12px;
-            background: rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; }
+            background: rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; text-decoration: none; color: inherit; }
         .admin-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; flex-shrink: 0; }
         .admin-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .admin-profile strong { display: block; font-size: 12px; color: white; margin-bottom: 3px; }
         .admin-profile span { font-size: 10px; color: rgba(255,255,255,0.7); }
 
-        /* MAIN */
         .main { margin-left: 250px; flex: 1; padding: 25px 30px; width: calc(100% - 250px); }
 
-        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-        .profile { display: flex; align-items: center; gap: 12px; }
-        .profile-info { text-align: right; }
-        .profile-info strong { display: block; font-size: 13px; }
-        .profile-info span { font-size: 10px; color: var(--text-muted); }
-        .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
-        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        /* TOPBAR (dari partial) */
+        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; gap: 20px; }
+        .search-wrapper { position: relative; flex: 1; max-width: 500px; }
+        .search-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 14px; pointer-events: none; }
+        .search-wrapper input { width: 100%; padding: 11px 15px 11px 40px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s; background: white; }
+        .search-wrapper input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201,28,28,0.08); }
+
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+        .topbar-right .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .topbar-right .profile-info { text-align: right; }
+        .topbar-right .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
+        .topbar-right .profile-info span { font-size: 10px; color: var(--text-muted); }
+        .topbar-right .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
+        .topbar-right .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
         .page-title h1 { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
@@ -60,19 +68,16 @@
             font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.2s; font-family: 'Inter', sans-serif; }
         .btn-export:hover { background: #059669; }
 
-        /* STATISTIK */
-        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 25px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 25px; }
         .stat-card { background: white; border: 1px solid var(--border-color); border-radius: 10px;
             padding: 20px; display: flex; align-items: center; gap: 15px; }
         .stat-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
         .icon-green { background: #f0fdf4; color: #16a34a; }
         .icon-blue { background: #eff6ff; color: #2563eb; }
         .icon-yellow { background: #fffbeb; color: #d97706; }
-        .icon-red { background: #fef2f2; color: var(--primary-red); }
         .stat-details h3 { font-size: 24px; font-weight: 700; margin-bottom: 2px; }
         .stat-details p { font-size: 12px; color: var(--text-muted); font-weight: 500; }
 
-        /* FILTER BAR */
         .filter-bar {
             background: white; border: 1px solid var(--border-color);
             border-radius: 10px; padding: 18px 20px; margin-bottom: 20px;
@@ -103,7 +108,6 @@
         }
         .btn-reset:hover { background: #e2e8f0; }
 
-        /* INFO HASIL FILTER */
         .filter-info {
             background: var(--blue-bg); color: var(--blue-text);
             padding: 12px 18px; border-radius: 8px;
@@ -113,15 +117,13 @@
         }
         .filter-info strong { color: #1e40af; }
 
-        /* TABLE */
         .table-container { background: white; border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; }
         .table-wrapper { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 900px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 1050px; }
         th { background: #f8fafc; color: var(--text-muted); text-align: left; padding: 16px 20px; font-weight: 600; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
         td { padding: 16px 20px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
         tr:hover { background: #f8fafc; }
 
-        /* Avatar + Nama */
         .student-info { display: flex; align-items: center; gap: 12px; }
         .student-avatar { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #e2e8f0; flex-shrink: 0; }
         .student-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -132,13 +134,16 @@
         .status-hadir { background: var(--green-bg); color: var(--green-text); }
         .status-izin { background: var(--blue-bg); color: var(--blue-text); }
         .status-sakit { background: var(--yellow-bg); color: var(--yellow-text); }
-        .status-alpa { background: var(--red-bg); color: var(--red-text); }
+
+        .jam-badge { display: inline-block; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; font-family: 'Courier New', monospace; }
+        .jam-masuk { background: #f0fdf4; color: #16a34a; }
+        .jam-pulang { background: #eff6ff; color: #2563eb; }
+        .jam-kosong { color: var(--text-muted); font-style: italic; }
 
         .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
         .empty-state i { font-size: 42px; opacity: 0.3; display: block; margin-bottom: 15px; }
         .empty-state p { font-size: 13.5px; }
 
-        /* RESPONSIVE */
         @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 992px) {
             .sidebar { width: 75px; padding: 25px 10px; }
@@ -166,6 +171,9 @@
             .btn-reset { width: 100%; justify-content: center; }
             .page-header { flex-direction: column; align-items: flex-start; }
             .btn-export { width: 100%; justify-content: center; }
+            .topbar { flex-direction: column; align-items: stretch; }
+            .search-wrapper { max-width: 100%; width: 100%; }
+            .topbar-right { justify-content: space-between; }
         }
     </style>
 </head>
@@ -174,21 +182,13 @@
     @include('partials.sidebar')
     <main class="main">
 
-        <!-- TOPBAR -->
-        <div class="topbar animate-fade-in">
-            <div></div>
-            <div class="profile">
-                <div class="profile-info">
-                    <strong>{{ session('user_name') }}</strong>
-                    <span>{{ ucfirst(session('user_role')) }}</span>
-                </div>
-                <div class="profile-avatar">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode(session('user_name')) }}&background=random" alt="User">
-                </div>
-            </div>
-        </div>
+        {{-- TOPBAR --}}
+        @include('partials.topbar', [
+            'searchId' => 'topbar-search',
+            'searchPlaceholder' => 'Cari nama peserta atau keterangan...',
+            'searchOnkeyup' => 'renderTable()'
+        ])
 
-        <!-- HEADER -->
         <div class="page-header animate-fade-in">
             <div class="page-title">
                 <h1>Data Absensi</h1>
@@ -199,7 +199,6 @@
             </button>
         </div>
 
-        <!-- STATISTIK (dari semua data, tidak terpengaruh filter) -->
         <div class="stats-grid animate-fade-in">
             <div class="stat-card">
                 <div class="stat-icon icon-green"><i class="fa-solid fa-check"></i></div>
@@ -222,16 +221,8 @@
                     <p>Total Sakit</p>
                 </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-icon icon-red"><i class="fa-solid fa-xmark"></i></div>
-                <div class="stat-details">
-                    <h3>{{ $absensis->where('status', 'alpa')->count() }}</h3>
-                    <p>Total Alpa</p>
-                </div>
-            </div>
         </div>
 
-        <!-- FILTER BAR -->
         <div class="filter-bar animate-fade-in">
             <div class="filter-group">
                 <label>Mahasiswa</label>
@@ -252,7 +243,6 @@
                     <option value="hadir">Hadir</option>
                     <option value="izin">Izin</option>
                     <option value="sakit">Sakit</option>
-                    <option value="alpa">Alpa</option>
                 </select>
             </div>
             <button class="btn-reset" onclick="resetFilter()">
@@ -260,13 +250,11 @@
             </button>
         </div>
 
-        <!-- INFO HASIL FILTER -->
         <div class="filter-info animate-fade-in" id="filter-info" style="display: none;">
             <i class="fa-solid fa-filter"></i>
             <span>Menampilkan <strong id="count-shown">0</strong> dari <strong id="count-total">0</strong> data</span>
         </div>
 
-        <!-- TABLE -->
         <div class="table-container animate-fade-in">
             <div class="table-wrapper">
                 <table>
@@ -276,6 +264,8 @@
                             <th>Nama Peserta</th>
                             <th>Tanggal</th>
                             <th>Hari</th>
+                            <th>Jam Masuk</th>
+                            <th>Jam Pulang</th>
                             <th>Status</th>
                             <th>Keterangan</th>
                         </tr>
@@ -288,14 +278,8 @@
 </div>
 
 <script>
-    // ==========================================
-    // DATA DARI DATABASE
-    // ==========================================
     const dataAbsensi = @json($absensis ?? []);
 
-    // ==========================================
-    // NAMA BULAN INDONESIA
-    // ==========================================
     const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
                        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
@@ -317,17 +301,27 @@
         return d.toLocaleDateString('id-ID', { weekday: 'long' });
     }
 
+    function formatJam(jam) {
+        if (!jam) return null;
+        return jam.substring(0, 5);
+    }
+
     function getBadgeClass(status) {
         if (status === 'hadir') return 'status-hadir';
         if (status === 'izin') return 'status-izin';
         if (status === 'sakit') return 'status-sakit';
-        if (status === 'alpa') return 'status-alpa';
         return '';
     }
 
-    // ==========================================
-    // POPULATE DROPDOWN FILTER
-    // ==========================================
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
     function populateFilters() {
         const mahasiswaSet = new Set();
         const bulanSet = new Set();
@@ -335,10 +329,9 @@
         dataAbsensi.forEach(a => {
             const nama = a.peserta?.user?.name;
             if (nama) mahasiswaSet.add(nama);
-            if (a.tanggal) bulanSet.add(a.tanggal.substring(0, 7)); // YYYY-MM
+            if (a.tanggal) bulanSet.add(a.tanggal.substring(0, 7));
         });
 
-        // Isi dropdown Mahasiswa (urut A-Z)
         const selectMhs = document.getElementById('filter-mahasiswa');
         Array.from(mahasiswaSet).sort().forEach(nama => {
             const opt = document.createElement('option');
@@ -347,7 +340,6 @@
             selectMhs.appendChild(opt);
         });
 
-        // Isi dropdown Bulan (urut terbaru dulu)
         const selectBulan = document.getElementById('filter-bulan');
         Array.from(bulanSet).sort().reverse().forEach(bulan => {
             const opt = document.createElement('option');
@@ -357,26 +349,34 @@
         });
     }
 
-    // ==========================================
-    // RENDER TABEL (dengan filter)
-    // ==========================================
     function renderTable() {
         const tableBody = document.getElementById('table-body');
         const filterMhs = document.getElementById('filter-mahasiswa').value;
         const filterBulan = document.getElementById('filter-bulan').value;
         const filterStatus = document.getElementById('filter-status').value;
 
-        // Filter data
+        // Search dari topbar
+        const searchVal = (document.getElementById('topbar-search')?.value || '').toLowerCase().trim();
+
         const filtered = dataAbsensi.filter(a => {
             if (filterMhs && a.peserta?.user?.name !== filterMhs) return false;
             if (filterBulan && !a.tanggal.startsWith(filterBulan)) return false;
             if (filterStatus && a.status !== filterStatus) return false;
+
+            // Filter search
+            if (searchVal) {
+                const nama = (a.peserta?.user?.name || '').toLowerCase();
+                const nim = (a.peserta?.user?.username || '').toLowerCase();
+                const ket = (a.keterangan || '').toLowerCase();
+                if (!nama.includes(searchVal) && !nim.includes(searchVal) && !ket.includes(searchVal)) {
+                    return false;
+                }
+            }
             return true;
         });
 
-        // Update info
         const infoBox = document.getElementById('filter-info');
-        const adaFilter = filterMhs || filterBulan || filterStatus;
+        const adaFilter = filterMhs || filterBulan || filterStatus || searchVal;
         if (adaFilter) {
             infoBox.style.display = 'flex';
             document.getElementById('count-shown').textContent = filtered.length;
@@ -385,9 +385,8 @@
             infoBox.style.display = 'none';
         }
 
-        // Render
         if (filtered.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="6">
+            tableBody.innerHTML = `<tr><td colspan="8">
                 <div class="empty-state">
                     <i class="fa-solid fa-inbox"></i>
                     <p>${adaFilter ? 'Tidak ada data yang cocok dengan filter' : 'Belum ada data absensi'}</p>
@@ -404,24 +403,35 @@
             const nim = a.peserta?.user?.username || '-';
             const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(nama)}&background=random&color=fff&size=100`;
 
+            const jamMasuk  = formatJam(a.jam_masuk);
+            const jamPulang = formatJam(a.jam_pulang);
+            const cellMasuk = jamMasuk
+                ? `<span class="jam-badge jam-masuk">${jamMasuk}</span>`
+                : `<span class="jam-kosong">-</span>`;
+            const cellPulang = jamPulang
+                ? `<span class="jam-badge jam-pulang">${jamPulang}</span>`
+                : `<span class="jam-kosong">-</span>`;
+
             html += `
                 <tr>
                     <td>${nomor++}</td>
                     <td>
                         <div class="student-info">
                             <div class="student-avatar">
-                                <img src="${avatarUrl}" alt="${nama}">
+                                <img src="${avatarUrl}" alt="${escapeHtml(nama)}">
                             </div>
                             <div>
-                                <div class="student-name">${nama}</div>
-                                <div class="student-nim">${nim}</div>
+                                <div class="student-name">${escapeHtml(nama)}</div>
+                                <div class="student-nim">${escapeHtml(nim)}</div>
                             </div>
                         </div>
                     </td>
                     <td>${formatTanggal(a.tanggal)}</td>
                     <td>${formatHari(a.tanggal)}</td>
+                    <td>${cellMasuk}</td>
+                    <td>${cellPulang}</td>
                     <td><span class="badge-status ${getBadgeClass(a.status)}">${a.status.charAt(0).toUpperCase() + a.status.slice(1)}</span></td>
-                    <td>${a.keterangan || '-'}</td>
+                    <td>${escapeHtml(a.keterangan) || '-'}</td>
                 </tr>
             `;
         });
@@ -429,29 +439,34 @@
         tableBody.innerHTML = html;
     }
 
-    // ==========================================
-    // RESET FILTER
-    // ==========================================
     function resetFilter() {
         document.getElementById('filter-mahasiswa').value = '';
         document.getElementById('filter-bulan').value = '';
         document.getElementById('filter-status').value = '';
+        const topbarSearch = document.getElementById('topbar-search');
+        if (topbarSearch) topbarSearch.value = '';
         renderTable();
     }
 
-    // ==========================================
-    // EXPORT CSV (buka di Excel)
-    // ==========================================
     function exportCSV() {
         const filterMhs = document.getElementById('filter-mahasiswa').value;
         const filterBulan = document.getElementById('filter-bulan').value;
         const filterStatus = document.getElementById('filter-status').value;
+        const searchVal = (document.getElementById('topbar-search')?.value || '').toLowerCase().trim();
 
-        // Filter data (sama seperti renderTable)
         const filtered = dataAbsensi.filter(a => {
             if (filterMhs && a.peserta?.user?.name !== filterMhs) return false;
             if (filterBulan && !a.tanggal.startsWith(filterBulan)) return false;
             if (filterStatus && a.status !== filterStatus) return false;
+
+            if (searchVal) {
+                const nama = (a.peserta?.user?.name || '').toLowerCase();
+                const nim = (a.peserta?.user?.username || '').toLowerCase();
+                const ket = (a.keterangan || '').toLowerCase();
+                if (!nama.includes(searchVal) && !nim.includes(searchVal) && !ket.includes(searchVal)) {
+                    return false;
+                }
+            }
             return true;
         });
 
@@ -460,23 +475,22 @@
             return;
         }
 
-        // Header CSV
-        let csv = 'No,Nama,NIM,Tanggal,Hari,Status,Keterangan\n';
+        let csv = 'No,Nama,NIM,Tanggal,Hari,Jam Masuk,Jam Pulang,Status,Keterangan\n';
 
-        // Isi data
         filtered.forEach((a, i) => {
             const nama = a.peserta?.user?.name || '-';
             const nim = a.peserta?.user?.username || '-';
             const tgl = a.tanggal || '-';
             const hari = formatHari(a.tanggal);
+            const jamMasuk = formatJam(a.jam_masuk) || '-';
+            const jamPulang = formatJam(a.jam_pulang) || '-';
             const status = a.status.charAt(0).toUpperCase() + a.status.slice(1);
-            const ket = (a.keterangan || '-').replace(/,/g, ';'); // Hapus koma biar nggak konflik
+            const ket = (a.keterangan || '-').replace(/,/g, ';');
 
-            csv += `${i + 1},"${nama}","${nim}","${tgl}","${hari}","${status}","${ket}"\n`;
+            csv += `${i + 1},"${nama}","${nim}","${tgl}","${hari}","${jamMasuk}","${jamPulang}","${status}","${ket}"\n`;
         });
 
-        // Download file
-        const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' }); // BOM biar Excel bisa baca
+        const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement('a');
         const url = URL.createObjectURL(blob);
         const filename = `absensi_${new Date().toISOString().split('T')[0]}.csv`;
@@ -489,9 +503,6 @@
         document.body.removeChild(link);
     }
 
-    // ==========================================
-    // INISIALISASI
-    // ==========================================
     document.addEventListener('DOMContentLoaded', () => {
         populateFilters();
         renderTable();

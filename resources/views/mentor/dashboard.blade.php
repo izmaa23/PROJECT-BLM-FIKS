@@ -39,6 +39,10 @@
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes rowFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .animate-fade-in { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
@@ -87,6 +91,7 @@
             display: flex; align-items: center; gap: 12px;
             background: rgba(255, 255, 255, 0.1); border-radius: 10px;
             white-space: nowrap; cursor: pointer; transition: background 0.2s ease;
+            text-decoration: none; color: inherit;
         }
         .admin-profile:hover { background: rgba(255, 255, 255, 0.15); }
         .admin-avatar {
@@ -105,6 +110,7 @@
             width: calc(100% - 250px);
         }
 
+        /* TOPBAR */
         .topbar {
             display: flex; align-items: center; justify-content: space-between;
             margin-bottom: 25px; gap: 20px;
@@ -112,31 +118,27 @@
         .search-wrapper { position: relative; flex: 1; max-width: 500px; }
         .search-wrapper i {
             position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
-            color: var(--text-muted); font-size: 14px;
+            color: var(--text-muted); font-size: 14px; pointer-events: none;
         }
         .search-wrapper input {
             width: 100%; padding: 11px 15px 11px 40px;
             border: 1px solid var(--border-color); border-radius: 8px;
             font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: white;
         }
-        .search-wrapper input:focus { border-color: var(--primary-red); }
+        .search-wrapper input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201,28,28,0.08); }
 
-        .topbar-right { display: flex; align-items: center; gap: 20px; }
-        .notification { position: relative; font-size: 18px; color: var(--text-muted); cursor: pointer; }
-        .notification .badge {
-            position: absolute; top: -5px; right: -8px;
-            background: var(--primary-red); color: white;
-            font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 10px;
-        }
-        .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-        .profile-info { text-align: right; }
-        .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
-        .profile-info span { font-size: 10px; color: var(--text-muted); }
-        .profile-avatar {
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+        .topbar-right .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .topbar-right .profile-info { text-align: right; }
+        .topbar-right .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
+        .topbar-right .profile-info span { font-size: 10px; color: var(--text-muted); }
+        .topbar-right .profile-avatar {
             width: 38px; height: 38px; border-radius: 50%;
             overflow: hidden; background: #e2e8f0;
         }
-        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .topbar-right .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         .welcome {
             background: linear-gradient(135deg, var(--primary-red) 0%, #a31515 100%);
@@ -211,7 +213,15 @@
             display: flex; align-items: center; gap: 12px;
             transition: all 0.2s ease;
             position: relative;
+            animation: rowFadeIn 0.4s ease-out forwards;
+            opacity: 0;
         }
+        .mhs-card:nth-child(1) { animation-delay: 0.05s; }
+        .mhs-card:nth-child(2) { animation-delay: 0.10s; }
+        .mhs-card:nth-child(3) { animation-delay: 0.15s; }
+        .mhs-card:nth-child(4) { animation-delay: 0.20s; }
+        .mhs-card:nth-child(5) { animation-delay: 0.25s; }
+        .mhs-card:nth-child(n+6) { animation-delay: 0.30s; }
         .mhs-card:hover { background: white; border-color: #cbd5e1; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         .mhs-avatar {
             width: 42px; height: 42px; border-radius: 50%;
@@ -243,6 +253,16 @@
         .empty-state i { font-size: 40px; opacity: 0.3; display: block; margin-bottom: 12px; }
         .empty-state p { font-size: 13.5px; }
 
+        .search-info {
+            background: var(--blue-bg); color: var(--blue-text);
+            padding: 12px 18px; border-radius: 8px;
+            font-size: 13px; font-weight: 500;
+            margin-bottom: 15px; display: none;
+            align-items: center; gap: 10px;
+        }
+        .search-info.active { display: flex; }
+        .search-info strong { color: #1e40af; }
+
         .info-box {
             background: var(--blue-bg);
             color: var(--blue-text);
@@ -269,7 +289,6 @@
             .admin-profile { justify-content: center; padding: 10px; }
             .admin-profile > div:last-child { display: none; }
             .main { margin-left: 75px; width: calc(100% - 75px); }
-            
             .sidebar:hover { width: 250px; padding: 25px 20px; }
             .sidebar:hover .brand h1 { font-size: 22px; text-align: left; }
             .sidebar:hover .brand p { display: block; }
@@ -298,27 +317,12 @@
 
     <main class="main">
 
-        <!-- TOPBAR -->
-        <div class="topbar animate-fade-in">
-            <div class="search-wrapper">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Cari mahasiswa bimbingan...">
-            </div>
-            <div class="topbar-right">
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                </div>
-                <div class="profile">
-                    <div class="profile-info">
-                        <strong>{{ session('user_name', 'Guest') }}</strong>
-                        <span>{{ ucfirst(session('user_role', 'Belum Login')) }}</span>
-                    </div>
-                    <div class="profile-avatar">
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode(session('user_name', 'Guest')) }}&background=random" alt="User">
-                    </div>
-                </div>
-            </div>
-        </div>
+        {{-- TOPBAR --}}
+        @include('partials.topbar', [
+            'searchId' => 'topbar-search',
+            'searchPlaceholder' => 'Cari nama mahasiswa bimbingan...',
+            'searchOnkeyup' => 'filterMahasiswa()'
+        ])
 
         <!-- WELCOME -->
         <div class="welcome animate-fade-in delay-1">
@@ -332,11 +336,11 @@
             </div>
         </div>
 
-        <!-- STATISTIK (UPDATE) -->
+        <!-- STATISTIK -->
         <div class="stats-grid animate-fade-in delay-2">
             <div class="stat-card">
                 <p>Mahasiswa Bimbingan</p>
-                <h3>{{ count($mahasiswaBimbingan ?? []) }}</h3>
+                <h3 id="stat-total">{{ count($mahasiswaBimbingan ?? []) }}</h3>
                 <div class="stat-icon icon-red"><i class="fa-solid fa-users"></i></div>
             </div>
             <div class="stat-card">
@@ -385,21 +389,32 @@
             <div class="card-title"><i class="fa-solid fa-user-graduate"></i> Mahasiswa Bimbingan Saya</div>
             <div class="card-subtitle">Daftar mahasiswa yang berada di bawah bimbingan Anda</div>
 
+            <div class="search-info" id="searchInfo">
+                <i class="fa-solid fa-filter"></i>
+                <span>Menampilkan <strong id="countShown">0</strong> dari <strong id="countTotal">{{ count($mahasiswaBimbingan ?? []) }}</strong> mahasiswa (pencarian: "<span id="searchKeyword"></span>")</span>
+            </div>
+
             @if(isset($mahasiswaBimbingan) && count($mahasiswaBimbingan) > 0)
-                <div class="mhs-grid">
+                <div class="mhs-grid" id="mhsGrid">
                     @foreach($mahasiswaBimbingan as $mhs)
                         @php
                             $mhsPeserta = $mhs->peserta;
                             $sudahSelesai = $mhsPeserta->penyelesaianPkl ?? false;
+                            $namaMhs = $mhsPeserta->user->name ?? '-';
+                            $nimMhs = $mhsPeserta->user->username ?? '-';
+                            $jurusanMhs = $mhsPeserta->jurusan ?? '-';
                         @endphp
-                        <div class="mhs-card">
+                        <div class="mhs-card"
+                             data-nama="{{ strtolower($namaMhs) }}"
+                             data-nim="{{ strtolower($nimMhs) }}"
+                             data-jurusan="{{ strtolower($jurusanMhs) }}">
                             <div class="mhs-avatar">
-                                <img src="https://ui-avatars.com/api/?name={{ urlencode($mhsPeserta->user->name ?? 'Mhs') }}&background=random&color=fff" alt="Mhs">
+                                <img src="https://ui-avatars.com/api/?name={{ urlencode($namaMhs) }}&background=random&color=fff" alt="Mhs">
                             </div>
                             <div class="mhs-info">
-                                <div class="mhs-name">{{ $mhsPeserta->user->name ?? '-' }}</div>
+                                <div class="mhs-name">{{ $namaMhs }}</div>
                                 <div class="mhs-detail">
-                                    {{ $mhsPeserta->user->username ?? '-' }} • {{ $mhsPeserta->jurusan ?? '-' }}
+                                    {{ $nimMhs }} • {{ $jurusanMhs }}
                                 </div>
                                 @if($sudahSelesai)
                                     <span class="badge-status-pkl badge-selesai">✅ Selesai PKL</span>
@@ -409,6 +424,11 @@
                             </div>
                         </div>
                     @endforeach
+                </div>
+
+                <div class="empty-state" id="emptySearch" style="display: none;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <p>Tidak ada mahasiswa yang cocok dengan pencarian <strong id="emptyKeyword"></strong></p>
                 </div>
 
                 <div class="info-box">
@@ -427,6 +447,71 @@
 
     </main>
 </div>
+
+<script>
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    // ==========================================
+    // FILTER MAHASISWA BIMBINGAN (Search dari Topbar)
+    // ==========================================
+    function filterMahasiswa() {
+        const searchVal = (document.getElementById('topbar-search')?.value || '').toLowerCase().trim();
+        const cards = document.querySelectorAll('#mhsGrid .mhs-card');
+        const infoBox = document.getElementById('searchInfo');
+        const emptyState = document.getElementById('emptySearch');
+        const countShown = document.getElementById('countShown');
+        const countTotal = document.getElementById('countTotal');
+        const searchKeyword = document.getElementById('searchKeyword');
+        const emptyKeyword = document.getElementById('emptyKeyword');
+
+        if (!cards.length) return;
+
+        let visible = 0;
+
+        cards.forEach(card => {
+            const nama = card.dataset.nama || '';
+            const nim = card.dataset.nim || '';
+            const jurusan = card.dataset.jurusan || '';
+
+            const match = !searchVal ||
+                nama.includes(searchVal) ||
+                nim.includes(searchVal) ||
+                jurusan.includes(searchVal);
+
+            if (match) {
+                card.style.display = '';
+                visible++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // Update info box
+        if (searchVal) {
+            infoBox.classList.add('active');
+            countShown.textContent = visible;
+            countTotal.textContent = cards.length;
+            searchKeyword.textContent = escapeHtml(searchVal);
+
+            if (visible === 0) {
+                emptyState.style.display = 'block';
+                emptyKeyword.textContent = '"' + escapeHtml(searchVal) + '"';
+            } else {
+                emptyState.style.display = 'none';
+            }
+        } else {
+            infoBox.classList.remove('active');
+            emptyState.style.display = 'none';
+        }
+    }
+</script>
 
 </body>
 </html>

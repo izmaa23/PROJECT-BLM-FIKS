@@ -6,6 +6,7 @@ use App\Models\PenyelesaianPkl;
 use App\Models\Peserta;
 use App\Models\Mentor;
 use App\Models\Penempatan;
+use App\Helpers\NotificationHelper;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -60,6 +61,22 @@ class PenyelesaianPklController extends Controller
             $msg = 'Peserta berhasil ditandai selesai PKL!';
         }
 
+        // ==========================================
+        // KIRIM NOTIFIKASI KE PESERTA
+        // ==========================================
+        $peserta = Peserta::find($request->peserta_id);
+
+        if ($peserta && $request->nomor_surat) {
+            NotificationHelper::send(
+                $peserta->user_id,
+                'Surat Keterangan PKL Siap',
+                'Surat keterangan PKL Anda sudah siap dengan nomor surat ' . $request->nomor_surat . '. Silakan unduh di menu Surat Selesai.',
+                'success',
+                '/peserta/surat-selesai',
+                'fa-file-lines'
+            );
+        }
+
         return redirect('/data-penyelesaian')->with('success', $msg);
     }
 
@@ -69,7 +86,7 @@ class PenyelesaianPklController extends Controller
     public function storeMentor(Request $request)
     {
         $userId = session('user_id');
-        $mentor = Mentor::where('user_id', $userId)->first();
+        $mentor = Mentor::with('user')->where('user_id', $userId)->first();
 
         if (!$mentor) {
             return back()->with('error', 'Data mentor tidak ditemukan');
@@ -87,7 +104,6 @@ class PenyelesaianPklController extends Controller
             return back()->with('error', 'Anda hanya bisa menyelesaikan mahasiswa bimbingan Anda');
         }
 
-        // Cek sudah ada penyelesaian atau belum
         $existing = PenyelesaianPkl::where('peserta_id', $request->peserta_id)->first();
 
         if ($existing) {
@@ -98,13 +114,43 @@ class PenyelesaianPklController extends Controller
             return back()->with('success', 'Data penyelesaian berhasil diupdate!');
         }
 
-        // Buat penyelesaian baru (nomor_surat kosong, admin yang isi nanti)
         PenyelesaianPkl::create([
             'peserta_id'      => $request->peserta_id,
             'tanggal_selesai' => $request->tanggal_selesai,
             'catatan'         => $request->catatan,
             'nomor_surat'     => null,
         ]);
+
+        // ==========================================
+        // KIRIM NOTIFIKASI KE PESERTA
+        // ==========================================
+        $peserta = Peserta::with('user')->find($request->peserta_id);
+
+        if ($peserta) {
+            NotificationHelper::send(
+                $peserta->user_id,
+                'Selamat! PKL Anda Telah Selesai',
+                'Mentor ' . ($mentor->user->name ?? 'Anda') . ' telah menandai PKL Anda selesai pada '
+                    . Carbon::parse($request->tanggal_selesai)->isoFormat('D MMMM Y')
+                    . '. Surat keterangan akan segera diproses admin.',
+                'success',
+                '/peserta/surat-selesai',
+                'fa-flag-checkered'
+            );
+        }
+
+        // ==========================================
+        // KIRIM NOTIFIKASI KE SEMUA ADMIN
+        // ==========================================
+        NotificationHelper::sendToRole(
+            'admin',
+            'Mahasiswa Selesai PKL',
+            ($peserta->user->name ?? 'Peserta') . ' telah diselesaikan PKL oleh mentor '
+                . ($mentor->user->name ?? '-') . '. Silakan isi nomor surat.',
+            'warning',
+            '/data-penyelesaian',
+            'fa-file-circle-check'
+        );
 
         return back()->with('success', 'Mahasiswa berhasil ditandai selesai PKL! Nomor surat akan diisi admin.');
     }
@@ -121,7 +167,7 @@ class PenyelesaianPklController extends Controller
     }
 
     // ==========================================
-    // ADMIN — Preview surat (dari halaman admin)
+    // ADMIN — Preview surat
     // ==========================================
     public function surat($peserta_id)
     {

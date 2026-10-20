@@ -6,6 +6,7 @@ use App\Models\Kegiatan;
 use App\Models\Peserta;
 use App\Models\Mentor;
 use App\Models\Penempatan;
+use App\Helpers\NotificationHelper;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -36,7 +37,7 @@ class KegiatanController extends Controller
     public function storePeserta(Request $request)
     {
         $userId = session('user_id');
-        $peserta = Peserta::where('user_id', $userId)->first();
+        $peserta = Peserta::with('user')->where('user_id', $userId)->first();
 
         if (!$peserta) {
             return back()->with('error', 'Data peserta tidak ditemukan');
@@ -55,6 +56,23 @@ class KegiatanController extends Controller
             'hasil'              => $request->hasil,
             'status_verifikasi'  => 'menunggu',
         ]);
+
+        // ==========================================
+        // KIRIM NOTIFIKASI KE MENTOR PEMBIMBING
+        // ==========================================
+        $penempatan = Penempatan::with('mentor')->where('peserta_id', $peserta->id)->first();
+
+        if ($penempatan && $penempatan->mentor) {
+            NotificationHelper::send(
+                $penempatan->mentor->user_id,
+                'Jurnal Baru dari ' . ($peserta->user->name ?? 'Peserta'),
+                'Mahasiswa bimbingan Anda baru saja mengisi jurnal untuk tanggal '
+                    . Carbon::parse($request->tanggal)->isoFormat('D MMMM Y') . '.',
+                'info',
+                '/mentor/jurnal',
+                'fa-book'
+            );
+        }
 
         return redirect('/peserta/jurnal')->with('success', 'Jurnal berhasil disimpan! Menunggu validasi mentor.');
     }
@@ -130,6 +148,33 @@ class KegiatanController extends Controller
             'status_verifikasi' => $request->status_verifikasi,
             'catatan_mentor'    => $request->catatan_mentor,
         ]);
+
+        // ==========================================
+        // KIRIM NOTIFIKASI KE PESERTA
+        // ==========================================
+        $peserta = Peserta::find($kegiatan->id_peserta);
+
+        if ($peserta) {
+            $isDisetujui = $request->status_verifikasi === 'disetujui';
+            $statusLabel = $isDisetujui ? 'disetujui' : 'ditolak';
+
+            $message = 'Jurnal Anda untuk tanggal '
+                . Carbon::parse($kegiatan->tanggal)->isoFormat('D MMMM Y')
+                . ' telah ' . $statusLabel . ' oleh mentor.';
+
+            if ($request->catatan_mentor) {
+                $message .= ' Catatan: ' . $request->catatan_mentor;
+            }
+
+            NotificationHelper::send(
+                $peserta->user_id,
+                'Jurnal ' . ucfirst($statusLabel),
+                $message,
+                $isDisetujui ? 'success' : 'warning',
+                '/peserta/jurnal',
+                $isDisetujui ? 'fa-circle-check' : 'fa-circle-exclamation'
+            );
+        }
 
         return back()->with('success', 'Jurnal berhasil divalidasi!');
     }

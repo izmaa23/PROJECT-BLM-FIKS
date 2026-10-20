@@ -14,6 +14,8 @@
         body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade-in { animation: fadeInUp 0.5s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
         .dashboard { display: flex; min-height: 100vh; }
         .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; background: var(--primary-red); color: white;
             padding: 25px 20px; z-index: 1000; display: flex; flex-direction: column; overflow-y: auto; transition: all 0.3s; }
@@ -29,19 +31,30 @@
         .menu a.active { background: rgba(255,255,255,0.15); color: white; font-weight: 600; }
         .menu a.active::before { width: 6px; height: 18px; border-radius: 4px; background: white; }
         .admin-profile { margin-top: auto; padding: 15px; display: flex; align-items: center; gap: 12px;
-            background: rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; }
+            background: rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; text-decoration: none; color: inherit; }
         .admin-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; flex-shrink: 0; }
         .admin-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .admin-profile strong { display: block; font-size: 12px; color: white; margin-bottom: 3px; }
         .admin-profile span { font-size: 10px; color: rgba(255,255,255,0.7); }
         .main { margin-left: 250px; flex: 1; padding: 25px 30px; width: calc(100% - 250px); }
-        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-        .profile { display: flex; align-items: center; gap: 12px; }
-        .profile-info { text-align: right; }
-        .profile-info strong { display: block; font-size: 13px; }
-        .profile-info span { font-size: 10px; color: var(--text-muted); }
-        .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
-        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* TOPBAR */
+        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; gap: 20px; }
+        .search-wrapper { position: relative; flex: 1; max-width: 500px; }
+        .search-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 14px; pointer-events: none; }
+        .search-wrapper input { width: 100%; padding: 11px 15px 11px 40px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s; background: white; }
+        .search-wrapper input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201,28,28,0.08); }
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+        .topbar-right .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .topbar-right .profile-info { text-align: right; }
+        .topbar-right .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
+        .topbar-right .profile-info span { font-size: 10px; color: var(--text-muted); }
+        .topbar-right .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
+        .topbar-right .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
         .page-header { margin-bottom: 25px; }
         .page-title h1 { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
         .page-title p { font-size: 13px; color: var(--text-muted); }
@@ -85,6 +98,17 @@
         .btn-hapus:hover { background: #dc2626; }
         .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
         .empty-state i { font-size: 42px; opacity: 0.3; display: block; margin-bottom: 15px; }
+
+        .search-info {
+            background: #dbeafe; color: #2563eb;
+            padding: 12px 18px; border-radius: 8px;
+            font-size: 13px; font-weight: 500;
+            margin-bottom: 15px; display: none;
+            align-items: center; gap: 10px;
+        }
+        .search-info.active { display: flex; }
+        .search-info strong { color: #1e40af; }
+
         .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%;
             background-color: rgba(0,0,0,0.5); backdrop-filter: blur(2px); align-items: center; justify-content: center; }
         .modal.active { display: flex; }
@@ -102,11 +126,12 @@
         .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px;
             border-top: 1px solid var(--border-color); padding-top: 15px; }
         .btn-cancel { background: #f1f5f9; color: var(--text-dark); border: none; padding: 10px 18px;
-            border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+            border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
         .btn-save { background: var(--primary-red); color: white; border: none; padding: 10px 18px;
-            border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+            border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
         .nilai-info { background: #f8fafc; padding: 12px 15px; border-radius: 8px; margin-bottom: 15px; font-size: 12.5px; }
         .nilai-info strong { color: var(--primary-red); }
+
         @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 992px) {
             .sidebar { width: 75px; padding: 25px 10px; }
@@ -127,25 +152,25 @@
             .sidebar:hover .admin-profile { justify-content: flex-start; padding: 15px; }
             .sidebar:hover .admin-profile > div:last-child { display: block; }
         }
-        @media (max-width: 768px) { .stats-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .topbar { flex-direction: column; align-items: stretch; }
+            .search-wrapper { max-width: 100%; width: 100%; }
+            .topbar-right { justify-content: space-between; }
+        }
     </style>
 </head>
 <body>
 <div class="dashboard">
     @include('partials.sidebar')
     <main class="main">
-        <div class="topbar animate-fade-in">
-            <div></div>
-            <div class="profile">
-                <div class="profile-info">
-                    <strong>{{ session('user_name') }}</strong>
-                    <span>{{ ucfirst(session('user_role')) }}</span>
-                </div>
-                <div class="profile-avatar">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode(session('user_name')) }}&background=random" alt="User">
-                </div>
-            </div>
-        </div>
+
+        {{-- TOPBAR --}}
+        @include('partials.topbar', [
+            'searchId' => 'topbar-search',
+            'searchPlaceholder' => 'Cari nama mahasiswa, divisi, atau mentor...',
+            'searchOnkeyup' => 'filterTable()'
+        ])
 
         <div class="page-header animate-fade-in">
             <div class="page-title">
@@ -160,7 +185,7 @@
             $belumSelesai = $totalPeserta - $totalSelesai;
         @endphp
 
-        <div class="stats-grid animate-fade-in">
+        <div class="stats-grid animate-fade-in delay-1">
             <div class="stat-card">
                 <div class="stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
                 <div class="stat-details"><h3>{{ $totalPeserta }}</h3><p>Total Peserta</p></div>
@@ -175,7 +200,12 @@
             </div>
         </div>
 
-        <div class="table-container animate-fade-in">
+        <div class="search-info" id="searchInfo">
+            <i class="fa-solid fa-filter"></i>
+            <span>Menampilkan <strong id="countShown">0</strong> dari <strong id="countTotal">{{ $totalPeserta }}</strong> data (pencarian: "<span id="searchKeyword"></span>")</span>
+        </div>
+
+        <div class="table-container animate-fade-in delay-2">
             <div class="table-wrapper">
                 <table>
                     <thead>
@@ -190,16 +220,21 @@
                             <th>Aksi</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="table-body">
                         @forelse($pesertas as $i => $p)
                             @php
                                 $nama = $p->user->name ?? '-';
                                 $avatarUrl = 'https://ui-avatars.com/api/?name=' . urlencode($nama) . '&background=random&color=fff&size=100';
                                 $nilai = $p->penilaian->nilai_akhir ?? null;
                                 $sudahSelesai = $p->penyelesaianPkl !== null;
+                                $divisiNama = $p->penempatan->divisi->nama_divisi ?? '-';
+                                $mentorNama = $p->penempatan->mentor->user->name ?? '-';
                             @endphp
-                            <tr>
-                                <td>{{ $i + 1 }}</td>
+                            <tr data-nama="{{ strtolower($nama) }}"
+                                data-divisi="{{ strtolower($divisiNama) }}"
+                                data-mentor="{{ strtolower($mentorNama) }}"
+                                data-nim="{{ strtolower($p->user->username ?? '') }}">
+                                <td class="row-number">{{ $i + 1 }}</td>
                                 <td>
                                     <div class="student-info">
                                         <div class="student-avatar"><img src="{{ $avatarUrl }}" alt="{{ $nama }}"></div>
@@ -209,8 +244,8 @@
                                         </div>
                                     </div>
                                 </td>
-                                <td>{{ $p->penempatan->divisi->nama_divisi ?? '-' }}</td>
-                                <td>{{ $p->penempatan->mentor->user->name ?? '-' }}</td>
+                                <td>{{ $divisiNama }}</td>
+                                <td>{{ $mentorNama }}</td>
                                 <td>
                                     @if($nilai)
                                         <span class="nilai-akhir">{{ number_format($nilai, 1) }}</span>
@@ -321,7 +356,7 @@
         document.getElementById('input-tanggal').value = tanggal || new Date().toISOString().split('T')[0];
         document.getElementById('input-catatan').value = catatan;
         document.getElementById('input-nomor').value = nomor;
-        
+
         document.getElementById('modal-title').textContent = tanggal ? 'Edit Penyelesaian PKL' : 'Tandai Selesai PKL';
         document.getElementById('modalPenyelesaian').classList.add('active');
     }
@@ -332,6 +367,54 @@
             const form = document.getElementById('formHapus');
             form.action = `{{ url('/data-penyelesaian') }}/${id}`;
             form.submit();
+        }
+    }
+
+    // ==========================================
+    // FILTER TABLE (Search dari Topbar)
+    // ==========================================
+    function filterTable() {
+        const searchVal = (document.getElementById('topbar-search')?.value || '').toLowerCase().trim();
+        const rows = document.querySelectorAll('#table-body tr[data-nama]');
+        const infoBox = document.getElementById('searchInfo');
+        const countShown = document.getElementById('countShown');
+        const countTotal = document.getElementById('countTotal');
+        const searchKeyword = document.getElementById('searchKeyword');
+
+        let visible = 0;
+        let nomor = 1;
+
+        rows.forEach(row => {
+            const nama = row.dataset.nama || '';
+            const divisi = row.dataset.divisi || '';
+            const mentor = row.dataset.mentor || '';
+            const nim = row.dataset.nim || '';
+
+            const match = !searchVal ||
+                nama.includes(searchVal) ||
+                divisi.includes(searchVal) ||
+                mentor.includes(searchVal) ||
+                nim.includes(searchVal);
+
+            if (match) {
+                row.style.display = '';
+                visible++;
+                // Reset nomor urut
+                const rowNum = row.querySelector('.row-number');
+                if (rowNum) rowNum.textContent = nomor++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        // Info box
+        if (searchVal) {
+            infoBox.classList.add('active');
+            countShown.textContent = visible;
+            countTotal.textContent = rows.length;
+            searchKeyword.textContent = searchVal;
+        } else {
+            infoBox.classList.remove('active');
         }
     }
 

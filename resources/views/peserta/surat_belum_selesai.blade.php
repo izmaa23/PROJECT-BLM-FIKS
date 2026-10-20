@@ -4,57 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Surat Selesai - SIPAK KPU</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        :root { --primary-red: #c91c1c; --bg-light: #f8fafc; --text-dark: #1e293b; --text-muted: #64748b; --border-color: #e2e8f0;
-            --yellow-bg: #fef3c7; --yellow-text: #d97706; --blue-bg: #dbeafe; --blue-text: #2563eb; }
+        :root {
+            --primary-red: #c91c1c;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+            --yellow-bg: #fef3c7;
+            --yellow-text: #d97706;
+            --blue-bg: #dbeafe;
+            --blue-text: #2563eb;
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .animate-fade-in { animation: fadeInUp 0.5s ease-out forwards; opacity: 0; }
+
         .dashboard { display: flex; min-height: 100vh; }
-        .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 250px; background: var(--primary-red); color: white;
-            padding: 25px 20px; z-index: 1000; display: flex; flex-direction: column; overflow-y: auto; transition: all 0.3s; }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            width: 250px;
+            background: var(--primary-red);
+            color: var(--white);
+            padding: 25px 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
         .brand { margin-bottom: 35px; padding-left: 10px; }
-        .brand h1 { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
-        .brand p { font-size: 10px; opacity: 0.8; }
+        .brand h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 5px; }
+        .brand p { font-size: 10px; line-height: 1.4; opacity: 0.8; font-weight: 400; }
+
         .menu { list-style: none; flex-grow: 1; }
         .menu li { margin-bottom: 6px; }
-        .menu a { display: flex; align-items: center; height: 42px; padding: 0 15px; color: rgba(255,255,255,0.8);
-            text-decoration: none; font-size: 13.5px; font-weight: 500; border-radius: 8px; transition: all 0.2s; }
-        .menu a::before { content: ""; width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50%; margin-right: 12px; flex-shrink: 0; }
-        .menu a:hover { background: rgba(255,255,255,0.1); color: white; }
-        .menu a.active { background: rgba(255,255,255,0.15); color: white; font-weight: 600; }
-        .menu a.active::before { width: 6px; height: 18px; border-radius: 4px; background: white; }
-        .admin-profile { margin-top: auto; padding: 15px; display: flex; align-items: center; gap: 12px;
-            background: rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; }
-        .admin-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; flex-shrink: 0; }
+        .menu a {
+            display: flex; align-items: center; position: relative;
+            height: 42px; padding: 0 15px;
+            color: rgba(255, 255, 255, 0.8); text-decoration: none;
+            font-size: 13.5px; font-weight: 500; border-radius: 8px;
+            transition: all 0.2s ease; white-space: nowrap;
+        }
+        .menu a::before {
+            content: ""; width: 6px; height: 6px;
+            background: rgba(255, 255, 255, 0.5); border-radius: 50%;
+            margin-right: 12px; flex-shrink: 0; transition: all 0.2s ease;
+        }
+        .menu a:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+        .menu a.active { background: rgba(255, 255, 255, 0.15); color: var(--white); font-weight: 600; }
+        .menu a.active::before { width: 6px; height: 18px; border-radius: 4px; background: var(--white); }
+
+        .admin-profile {
+            margin-top: auto; padding: 15px;
+            display: flex; align-items: center; gap: 12px;
+            background: rgba(255, 255, 255, 0.1); border-radius: 10px;
+            white-space: nowrap; cursor: pointer; transition: background 0.2s ease;
+            text-decoration: none; color: inherit;
+        }
+        .admin-profile:hover { background: rgba(255, 255, 255, 0.15); }
+        .admin-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: #e2e8f0; overflow: hidden; flex-shrink: 0;
+        }
         .admin-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .admin-profile strong { display: block; font-size: 12px; color: white; margin-bottom: 3px; }
-        .admin-profile span { font-size: 10px; color: rgba(255,255,255,0.7); }
-        .main { margin-left: 250px; flex: 1; padding: 25px 30px; width: calc(100% - 250px); }
-        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-        .profile { display: flex; align-items: center; gap: 12px; }
-        .profile-info { text-align: right; }
-        .profile-info strong { display: block; font-size: 13px; }
-        .profile-info span { font-size: 10px; color: var(--text-muted); }
-        .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
-        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .admin-profile strong { display: block; font-size: 12px; margin-bottom: 3px; color: var(--white); }
+        .admin-profile span { font-size: 10px; color: rgba(255, 255, 255, 0.7); }
+
+        /* MAIN */
+        .main {
+            margin-left: 250px;
+            flex: 1;
+            padding: 25px 30px;
+            transition: margin-left 0.3s ease;
+            width: calc(100% - 250px);
+        }
+
+        /* TOPBAR (sama seperti Dashboard) */
+        .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; gap: 20px; }
+        .search-wrapper { position: relative; flex: 1; max-width: 500px; }
+        .search-wrapper i {
+            position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 14px; pointer-events: none;
+        }
+        .search-wrapper input {
+            width: 100%; padding: 11px 15px 11px 40px; border: 1px solid var(--border-color);
+            border-radius: 8px; font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s; background: white;
+        }
+        .search-wrapper input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(201,28,28,0.08); }
+        .topbar-right { display: flex; align-items: center; gap: 18px; }
+        .topbar-right .profile { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .topbar-right .profile-info { text-align: right; }
+        .topbar-right .profile-info strong { display: block; font-size: 13px; color: var(--text-dark); }
+        .topbar-right .profile-info span { font-size: 10px; color: var(--text-muted); }
+        .topbar-right .profile-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: #e2e8f0; }
+        .topbar-right .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* PAGE HEADER */
         .page-header { margin-bottom: 25px; }
         .page-title h1 { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
         .page-title p { font-size: 13px; color: var(--text-muted); }
-        .card-info { background: white; border: 1px solid var(--border-color); border-radius: 12px; padding: 50px 30px; text-align: center; max-width: 600px; margin: 0 auto; }
+
+        /* CARD INFO */
+        .card-info {
+            background: white; border: 1px solid var(--border-color); border-radius: 12px;
+            padding: 50px 30px; text-align: center; max-width: 600px; margin: 0 auto;
+        }
         .card-info .icon-big { font-size: 70px; color: var(--yellow-text); margin-bottom: 20px; }
         .card-info h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--text-dark); }
         .card-info p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 25px; }
         .periode-box { background: #f8fafc; padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: left; }
-        .periode-box .row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; }
+        .periode-box .row { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 8px 0; font-size: 13px; }
         .periode-box .row .label { color: var(--text-muted); }
-        .periode-box .row .value { font-weight: 600; color: var(--text-dark); }
+        .periode-box .row .value { font-weight: 600; color: var(--text-dark); text-align: right; }
         .badge-status-besar { display: inline-block; padding: 10px 24px; border-radius: 20px; font-size: 13px; font-weight: 700; }
         .status-berjalan { background: var(--yellow-bg); color: var(--yellow-text); }
+
+        /* RESPONSIVE */
         @media (max-width: 992px) {
             .sidebar { width: 75px; padding: 25px 10px; }
             .brand h1 { font-size: 14px; text-align: center; }
@@ -74,24 +164,29 @@
             .sidebar:hover .admin-profile { justify-content: flex-start; padding: 15px; }
             .sidebar:hover .admin-profile > div:last-child { display: block; }
         }
+        @media (max-width: 768px) {
+            .topbar { flex-direction: column; align-items: stretch; }
+            .search-wrapper { width: 100%; max-width: 100%; }
+            .topbar-right { justify-content: space-between; }
+            .profile-info { display: none; }
+            .card-info { padding: 35px 20px; }
+        }
     </style>
 </head>
 <body>
+
 <div class="dashboard">
+
     @include('partials.sidebar')
+
     <main class="main">
-        <div class="topbar animate-fade-in">
-            <div></div>
-            <div class="profile">
-                <div class="profile-info">
-                    <strong>{{ session('user_name') }}</strong>
-                    <span>{{ ucfirst(session('user_role')) }}</span>
-                </div>
-                <div class="profile-avatar">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode(session('user_name')) }}&background=random" alt="User">
-                </div>
-            </div>
-        </div>
+
+        {{-- TOPBAR --}}
+        @include('partials.topbar', [
+            'searchId' => 'topbar-search',
+            'searchPlaceholder' => 'Cari jurnal, absensi, atau tugas...',
+            'searchOnkeyup' => ''
+        ])
 
         <div class="page-header animate-fade-in">
             <div class="page-title">
@@ -117,8 +212,8 @@
                 <div class="row">
                     <span class="label">Periode PKL</span>
                     <span class="value">
-                        {{ $peserta->tanggal_mulai ? \Carbon\Carbon::parse($peserta->tanggal_mulai)->format('d M Y') : '-' }} 
-                        — 
+                        {{ $peserta->tanggal_mulai ? \Carbon\Carbon::parse($peserta->tanggal_mulai)->format('d M Y') : '-' }}
+                        —
                         {{ $peserta->tanggal_selesai ? \Carbon\Carbon::parse($peserta->tanggal_selesai)->format('d M Y') : '-' }}
                     </span>
                 </div>
@@ -131,11 +226,13 @@
             </div>
 
             <p style="font-size: 12.5px; margin-bottom: 0;">
-                <i class="fa-solid fa-info-circle"></i> 
+                <i class="fa-solid fa-info-circle"></i>
                 Kalau PKL Anda sudah selesai tapi surat belum muncul, hubungi admin KPU.
             </p>
         </div>
+
     </main>
 </div>
+
 </body>
 </html>
